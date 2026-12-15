@@ -102,6 +102,19 @@ class PackageQuote(BaseModel):
         }
 
 
+
+
+def _a(
+    id: str,
+    name: str,
+    kind: str,
+    minutes: int,
+    price_eur: float = 0.0,
+    tip: str = "",
+) -> Activity:
+    return Activity(id=id, name=name, kind=kind, minutes=minutes, price_eur=price_eur, tip=tip)
+
+
 # --- Fixtures démo (remplacées plus tard par DATAtourisme + Neo4j + tarifs) ---
 
 _CITY_LABELS = {
@@ -153,9 +166,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Presqu’île & musées",
             walk_km=2.4,
             activities=[
-                Activity(id="ly1", name="Place Bellecour", kind="poi_free", minutes=30, price_eur=0, tip="Départ central"),
-                Activity(id="ly2", name="Musée des Beaux-Arts", kind="museum", minutes=90, price_eur=9, tip="Collections"),
-                Activity(id="ly3", name="Opéra de Lyon", kind="poi_free", minutes=40, price_eur=0, tip="Façade & place"),
+                _a("ly1", "Place Bellecour", "poi_free", 30, 0, "Départ central"),
+                _a("ly2", "Musée des Beaux-Arts", "museum", 90, 9, "Collections"),
+                _a("ly3", "Opéra de Lyon", "poi_free", 40, 0, "Façade & place"),
             ],
         ),
         DayPlan(
@@ -163,9 +176,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Vieux Lyon",
             walk_km=3.1,
             activities=[
-                Activity(id="ly4", name="Cathédrale Saint-Jean", kind="poi_free", minutes=45, price_eur=0, tip="Horloge"),
-                Activity(id="ly5", name="Traboules guidées", kind="tour", minutes=60, price_eur=12, tip="Passages"),
-                Activity(id="ly6", name="Théâtre romain Fourvière", kind="poi_free", minutes=75, price_eur=0, tip="Panorama"),
+                _a("ly4", "Cathédrale Saint-Jean", "poi_free", 45, 0, "Horloge"),
+                _a("ly5", "Traboules guidées", "tour", 60, 12, "Passages"),
+                _a("ly6", "Théâtre romain Fourvière", "poi_free", 75, 0, "Panorama"),
             ],
         ),
         DayPlan(
@@ -173,9 +186,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Croix-Rousse",
             walk_km=2.8,
             activities=[
-                Activity(id="ly7", name="Gros Caillou", kind="poi_free", minutes=25, price_eur=0, tip="Vue Rhône"),
-                Activity(id="ly8", name="Maison des Canuts", kind="museum", minutes=70, price_eur=8, tip="Histoire soie"),
-                Activity(id="ly9", name="Mur des Canuts", kind="poi_free", minutes=35, price_eur=0, tip="Fresque"),
+                _a("ly7", "Gros Caillou", "poi_free", 25, 0, "Vue Rhône"),
+                _a("ly8", "Maison des Canuts", "museum", 70, 8, "Histoire soie"),
+                _a("ly9", "Mur des Canuts", "poi_free", 35, 0, "Fresque"),
             ],
         ),
         DayPlan(
@@ -183,9 +196,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Confluence",
             walk_km=2.2,
             activities=[
-                Activity(id="ly10", name="Musée des Confluences", kind="museum", minutes=100, price_eur=12, tip="Expo"),
-                Activity(id="ly11", name="Quais Saône", kind="outdoor", minutes=50, price_eur=0, tip="Balade"),
-                Activity(id="ly12", name="Place Nautique", kind="poi_free", minutes=40, price_eur=0, tip="Fin de parcours"),
+                _a("ly10", "Musée des Confluences", "museum", 100, 12, "Expo"),
+                _a("ly11", "Quais Saône", "outdoor", 50, 0, "Balade"),
+                _a("ly12", "Place Nautique", "poi_free", 40, 0, "Fin de parcours"),
             ],
         ),
     ],
@@ -195,9 +208,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Château & centre",
             walk_km=2.0,
             activities=[
-                Activity(id="na1", name="Château des Ducs", kind="museum", minutes=90, price_eur=10, tip="Histoire"),
-                Activity(id="na2", name="Cathédrale", kind="poi_free", minutes=40, price_eur=0, tip="Nef"),
-                Activity(id="na3", name="Passage Pommeraye", kind="poi_free", minutes=35, price_eur=0, tip="Galerie"),
+                _a("na1", "Château des Ducs", "museum", 90, 10, "Histoire"),
+                _a("na2", "Cathédrale", "poi_free", 40, 0, "Nef"),
+                _a("na3", "Passage Pommeraye", "poi_free", 35, 0, "Galerie"),
             ],
         ),
         DayPlan(
@@ -205,9 +218,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Machines & île",
             walk_km=2.6,
             activities=[
-                Activity(id="na4", name="Éléphant des Machines", kind="tour", minutes=60, price_eur=9, tip="Spectacle"),
-                Activity(id="na5", name="Carrousel des Mondes Marins", kind="tour", minutes=50, price_eur=9, tip="Île"),
-                Activity(id="na6", name="Quais de Loire", kind="outdoor", minutes=40, price_eur=0, tip="Promenade"),
+                _a("na4", "Éléphant des Machines", "tour", 60, 9, "Spectacle"),
+                _a("na5", "Carrousel des Mondes Marins", "tour", 50, 9, "Île"),
+                _a("na6", "Quais de Loire", "outdoor", 40, 0, "Promenade"),
             ],
         ),
         DayPlan(
@@ -215,9 +228,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Jardins",
             walk_km=2.3,
             activities=[
-                Activity(id="na7", name="Jardin des Plantes", kind="outdoor", minutes=70, price_eur=0, tip="Serres"),
-                Activity(id="na8", name="Musée d’arts", kind="museum", minutes=80, price_eur=8, tip="Collections"),
-                Activity(id="na9", name="Place Royale", kind="poi_free", minutes=25, price_eur=0, tip="Fontaine"),
+                _a("na7", "Jardin des Plantes", "outdoor", 70, 0, "Serres"),
+                _a("na8", "Musée d’arts", "museum", 80, 8, "Collections"),
+                _a("na9", "Place Royale", "poi_free", 25, 0, "Fontaine"),
             ],
         ),
     ],
@@ -227,9 +240,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Miroir d’eau",
             walk_km=1.8,
             activities=[
-                Activity(id="bo1", name="Place de la Bourse", kind="poi_free", minutes=40, price_eur=0, tip="Photo"),
-                Activity(id="bo2", name="Miroir d’eau", kind="poi_free", minutes=30, price_eur=0, tip="Reflet"),
-                Activity(id="bo3", name="Visite Grand Théâtre", kind="tour", minutes=45, price_eur=11, tip="Colonnes"),
+                _a("bo1", "Place de la Bourse", "poi_free", 40, 0, "Photo"),
+                _a("bo2", "Miroir d’eau", "poi_free", 30, 0, "Reflet"),
+                _a("bo3", "Visite Grand Théâtre", "tour", 45, 11, "Colonnes"),
             ],
         ),
         DayPlan(
@@ -237,9 +250,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Chartrons",
             walk_km=2.5,
             activities=[
-                Activity(id="bo4", name="Rue Notre-Dame", kind="poi_free", minutes=50, price_eur=0, tip="Antiquaires"),
-                Activity(id="bo5", name="CAPC musée", kind="museum", minutes=80, price_eur=8, tip="Contemporain"),
-                Activity(id="bo6", name="Quais des Chartrons", kind="outdoor", minutes=40, price_eur=0, tip="Balade"),
+                _a("bo4", "Rue Notre-Dame", "poi_free", 50, 0, "Antiquaires"),
+                _a("bo5", "CAPC musée", "museum", 80, 8, "Contemporain"),
+                _a("bo6", "Quais des Chartrons", "outdoor", 40, 0, "Balade"),
             ],
         ),
         DayPlan(
@@ -247,9 +260,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Saint-Michel",
             walk_km=2.1,
             activities=[
-                Activity(id="bo7", name="Basilique Saint-Michel", kind="poi_free", minutes=45, price_eur=0, tip="Flèche"),
-                Activity(id="bo8", name="Dégustation marché Capucins", kind="tasting", minutes=60, price_eur=18, tip="Goûts"),
-                Activity(id="bo9", name="Porte Cailhau", kind="poi_free", minutes=30, price_eur=0, tip="Rempart"),
+                _a("bo7", "Basilique Saint-Michel", "poi_free", 45, 0, "Flèche"),
+                _a("bo8", "Dégustation marché Capucins", "tasting", 60, 18, "Goûts"),
+                _a("bo9", "Porte Cailhau", "poi_free", 30, 0, "Rempart"),
             ],
         ),
         DayPlan(
@@ -257,9 +270,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Rive droite",
             walk_km=3.0,
             activities=[
-                Activity(id="bo10", name="Pont de pierre", kind="poi_free", minutes=25, price_eur=0, tip="Panorama"),
-                Activity(id="bo11", name="Darwin écosystème", kind="poi_free", minutes=70, price_eur=0, tip="Lieu hybride"),
-                Activity(id="bo12", name="Jardin botanique", kind="outdoor", minutes=55, price_eur=0, tip="Pause verte"),
+                _a("bo10", "Pont de pierre", "poi_free", 25, 0, "Panorama"),
+                _a("bo11", "Darwin écosystème", "poi_free", 70, 0, "Lieu hybride"),
+                _a("bo12", "Jardin botanique", "outdoor", 55, 0, "Pause verte"),
             ],
         ),
         DayPlan(
@@ -267,9 +280,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Cité du Vin",
             walk_km=2.4,
             activities=[
-                Activity(id="bo13", name="Cité du Vin", kind="museum", minutes=120, price_eur=22, tip="Immersif"),
-                Activity(id="bo14", name="Bassins à flot", kind="poi_free", minutes=45, price_eur=0, tip="Quartier"),
-                Activity(id="bo15", name="Hangar 14", kind="poi_free", minutes=35, price_eur=0, tip="Fin"),
+                _a("bo13", "Cité du Vin", "museum", 120, 22, "Immersif"),
+                _a("bo14", "Bassins à flot", "poi_free", 45, 0, "Quartier"),
+                _a("bo15", "Hangar 14", "poi_free", 35, 0, "Fin"),
             ],
         ),
     ],
@@ -279,9 +292,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Vieux-Port",
             walk_km=3.2,
             activities=[
-                Activity(id="ma1", name="Vieux-Port", kind="poi_free", minutes=40, price_eur=0, tip="Cœur"),
-                Activity(id="ma2", name="MuCEM", kind="museum", minutes=90, price_eur=11, tip="Musée & fort"),
-                Activity(id="ma3", name="Notre-Dame de la Garde", kind="poi_free", minutes=70, price_eur=0, tip="Vue 360°"),
+                _a("ma1", "Vieux-Port", "poi_free", 40, 0, "Cœur"),
+                _a("ma2", "MuCEM", "museum", 90, 11, "Musée & fort"),
+                _a("ma3", "Notre-Dame de la Garde", "poi_free", 70, 0, "Vue 360°"),
             ],
         ),
         DayPlan(
@@ -289,9 +302,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Panier",
             walk_km=2.0,
             activities=[
-                Activity(id="ma4", name="Le Panier", kind="poi_free", minutes=60, price_eur=0, tip="Rues"),
-                Activity(id="ma5", name="Vieille Charité", kind="museum", minutes=50, price_eur=7, tip="Cour"),
-                Activity(id="ma6", name="Cathédrale Major", kind="poi_free", minutes=40, price_eur=0, tip="Dômes"),
+                _a("ma4", "Le Panier", "poi_free", 60, 0, "Rues"),
+                _a("ma5", "Vieille Charité", "museum", 50, 7, "Cour"),
+                _a("ma6", "Cathédrale Major", "poi_free", 40, 0, "Dômes"),
             ],
         ),
         DayPlan(
@@ -299,9 +312,9 @@ _DAYS: dict[str, list[DayPlan]] = {
             title="Corniche",
             walk_km=2.7,
             activities=[
-                Activity(id="ma7", name="Corniche Kennedy", kind="outdoor", minutes=55, price_eur=0, tip="Mer"),
-                Activity(id="ma8", name="Vallon des Auffes", kind="poi_free", minutes=45, price_eur=0, tip="Petit port"),
-                Activity(id="ma9", name="Croisière calanques (demi)", kind="tour", minutes=90, price_eur=29, tip="Option mer"),
+                _a("ma7", "Corniche Kennedy", "outdoor", 55, 0, "Mer"),
+                _a("ma8", "Vallon des Auffes", "poi_free", 45, 0, "Petit port"),
+                _a("ma9", "Croisière calanques (demi)", "tour", 90, 29, "Option mer"),
             ],
         ),
     ],
