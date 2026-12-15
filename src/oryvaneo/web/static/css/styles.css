@@ -378,6 +378,56 @@ a:hover {
   color: rgba(232, 241, 244, 0.55);
 }
 
+.footer-bottom a {
+  color: rgba(232, 241, 244, 0.75);
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: var(--lagon);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.footer-socials a {
+  font-weight: 600;
+}
+
+.legal-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+  color: var(--nuit);
+}
+
+.legal-page h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 0.5rem;
+}
+
+.legal-page h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--ocean);
+}
+
+.legal-page p {
+  line-height: 1.65;
+  color: rgba(11, 28, 36, 0.82);
+}
+
+.legal-page a {
+  color: var(--ocean);
+  font-weight: 600;
+}
+
 .cost-panel {
   background: var(--blanc);
   border: 1px solid rgba(14, 58, 79, 0.12);

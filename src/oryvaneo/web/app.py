@@ -38,6 +38,18 @@ def create_app() -> FastAPI:
     def detail() -> FileResponse:
         return FileResponse(STATIC_DIR / "detail.html")
 
+    @app.get("/mentions-legales")
+    def mentions_legales() -> FileResponse:
+        return FileResponse(STATIC_DIR / "mentions-legales.html")
+
+    @app.get("/rgpd")
+    def rgpd() -> FileResponse:
+        return FileResponse(STATIC_DIR / "rgpd.html")
+
+    @app.get("/cookies")
+    def cookies() -> FileResponse:
+        return FileResponse(STATIC_DIR / "cookies.html")
+
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok", "service": "oryvaneo-web"}

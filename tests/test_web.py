@@ -21,9 +21,19 @@ def test_home_page() -> None:
     assert "depart_date" in response.text
     assert "69001" in response.text
     assert "S'inscrire" not in response.text
-    assert "Pas de compte ni paiement" in response.text or "pas de compte ni paiement" in response.text
+    assert "contact@oryvaneo.fr" in response.text
+    assert "Mentions légales" in response.text
+    assert "Politique de cookies" in response.text
+    assert "Composer un devis" in response.text
     assert "Trois étapes pour un séjour cadré" in response.text
     assert "Aperçus réalistes" in response.text
+
+
+def test_legal_pages() -> None:
+    for path in ("/mentions-legales", "/rgpd", "/cookies"):
+        response = client.get(path)
+        assert response.status_code == 200
+        assert "ORYVANEO" in response.text
 
 
 def test_results_page() -> None:
