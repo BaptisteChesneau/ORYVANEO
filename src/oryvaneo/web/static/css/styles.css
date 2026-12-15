@@ -537,6 +537,14 @@ a:hover {
   vertical-align: middle;
 }
 
+.badge-score.on-dark {
+  margin-left: 0;
+  background: var(--lagon);
+  color: var(--nuit);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+}
+
 /* —— Detail —— */
 .detail-hero-band {
   background: var(--ocean);
