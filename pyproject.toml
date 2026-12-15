@@ -27,8 +27,14 @@ dev = [
   "httpx>=0.27",
 ]
 
+[project.scripts]
+oryvaneo-web = "oryvaneo.web.app:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"oryvaneo.web" = ["static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
