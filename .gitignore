@@ -43,6 +43,7 @@ credentials/
 data/**
 !data/samples/
 !data/samples/.gitkeep
+!data/samples/README.md
 !data/samples/**/*.csv
 !data/samples/**/*.json
 !data/samples/**/*.parquet
