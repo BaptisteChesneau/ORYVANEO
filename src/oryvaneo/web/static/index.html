@@ -15,7 +15,7 @@
     <nav>
       <a class="hide-sm" href="#comment">Comment ça marche</a>
       <a class="hide-sm" href="#exemples">Exemples</a>
-      <a href="/results?city=lyon&days=4&interest=culture&from=PAR">Explorer</a>
+      <a id="nav-explore" href="/results">Explorer</a>
     </nav>
   </header>
 
@@ -23,89 +23,186 @@
     <div class="hero-bg" role="img" aria-label="Côte méditerranéenne au soleil couchant"></div>
     <div class="hero-inner">
       <h1>Itinéraire clair, <span class="accent">devis transparent.</span></h1>
-      <p class="lede">Transport + activités + jours optimisés — comme une agence, sans boîte noire.</p>
-      <form class="budget-band itinerary-band" action="/results" method="get" id="itinerary-form">
-        <label>Départ
-          <select name="from" id="from">
-            <option value="PAR" selected>Paris</option>
-            <option value="LYS">Lyon</option>
-            <option value="NCE">Nice</option>
-            <option value="TLS">Toulouse</option>
-          </select>
-        </label>
-        <label>Ville
-          <select name="city" id="city">
-            <option value="lyon" selected>Lyon</option>
-            <option value="nantes">Nantes</option>
-            <option value="bordeaux">Bordeaux</option>
-            <option value="marseille">Marseille</option>
-          </select>
-        </label>
-        <label>Durée
-          <select name="days" id="days">
-            <option value="3">3 jours</option>
-            <option value="4" selected>4 jours</option>
-            <option value="5">5 jours</option>
-            <option value="7">7 jours</option>
-          </select>
-        </label>
-        <label>Envies
-          <select name="interest" id="interest">
-            <option value="culture" selected>Culture</option>
-            <option value="gastro">Gastronomie</option>
-            <option value="nature">Nature</option>
-            <option value="mix">Un peu de tout</option>
-          </select>
-        </label>
-        <button class="btn btn-soleil" type="submit">Composer mon séjour →</button>
+      <p class="lede">Dates, code postal et horaires : on assemble trajet, activités et planning.</p>
+      <form class="search-panel" action="/results" method="get" id="itinerary-form">
+        <div class="search-row">
+          <label>Ville de départ
+            <select name="from" id="from">
+              <option value="PAR" selected>Paris (75001)</option>
+              <option value="LYS">Lyon (69001)</option>
+              <option value="NCE">Nice (06000)</option>
+              <option value="TLS">Toulouse (31000)</option>
+            </select>
+          </label>
+          <label>Destination
+            <select name="city" id="city">
+              <option value="lyon" selected>Lyon (69001)</option>
+              <option value="nantes">Nantes (44000)</option>
+              <option value="bordeaux">Bordeaux (33000)</option>
+              <option value="marseille">Marseille (13001)</option>
+            </select>
+          </label>
+          <label>Envies
+            <select name="interest" id="interest">
+              <option value="culture" selected>Culture</option>
+              <option value="gastro">Gastronomie</option>
+              <option value="nature">Nature</option>
+              <option value="mix">Un peu de tout</option>
+            </select>
+          </label>
+        </div>
+        <div class="search-row">
+          <label>Date de départ
+            <input type="date" name="depart_date" id="depart_date" required />
+          </label>
+          <label>Heure départ
+            <input type="time" name="depart_time" id="depart_time" value="08:30" required />
+          </label>
+          <label>Date de retour
+            <input type="date" name="return_date" id="return_date" required />
+          </label>
+          <label>Heure retour
+            <input type="time" name="return_time" id="return_time" value="18:30" required />
+          </label>
+          <button class="btn btn-soleil" type="submit">Composer mon séjour →</button>
+        </div>
+        <input type="hidden" name="depart_at" id="depart_at" />
+        <input type="hidden" name="return_at" id="return_at" />
       </form>
     </div>
   </section>
 
   <section class="section" id="comment">
     <h2>Comment ça marche</h2>
-    <p class="support">Logique agence + optimisation data. Prototype — aucune réservation.</p>
+    <p class="support">Trois étapes pour un séjour cadré — devis informatif, sans réservation.</p>
     <div class="steps">
       <div>
         <div class="step-num">01</div>
-        <h3>Cadre du séjour</h3>
-        <p>Départ, ville, durée, centres d’intérêt.</p>
+        <h3>Posez le cadre</h3>
+        <p>Départ, destination (CP), dates et horaires.</p>
       </div>
       <div>
         <div class="step-num">02</div>
         <h3>Transport + activités</h3>
-        <p>Coûts affichés à part — transparent comme un devis agence.</p>
+        <p>Coûts affichés séparément, comme un devis d’agence.</p>
       </div>
       <div>
         <div class="step-num">03</div>
         <h3>Jours optimisés</h3>
-        <p>Clustering + ordre de visite, avec km évités mesurables.</p>
+        <p>Lieux regroupés, trajets réduits, km évités visibles.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="exemples">
     <h2>Exemples de séjours</h2>
-    <p class="support">Données fictives — transport AR depuis Paris inclus dans le devis.</p>
-    <div class="examples">
-      <a class="example" href="/results?city=lyon&days=4&interest=culture&from=PAR">
-        <div class="dest">Lyon · 4 jours</div>
-        <div class="prix">Train + activités · devis démo</div>
+    <p class="support">Aperçus réalistes : transport aller-retour et activités estimées.</p>
+    <div class="examples" id="examples">
+      <a class="example" data-city="lyon" data-days="4" data-interest="culture" href="#">
+        <div class="dest">Lyon (69001) · 4 jours</div>
+        <div class="prix">Train + musées · devis démo</div>
       </a>
-      <a class="example" href="/results?city=nantes&days=3&interest=mix&from=PAR">
-        <div class="dest">Nantes · 3 jours</div>
-        <div class="prix">Train + activités · devis démo</div>
+      <a class="example" data-city="nantes" data-days="3" data-interest="mix" href="#">
+        <div class="dest">Nantes (44000) · 3 jours</div>
+        <div class="prix">Train + machines · devis démo</div>
       </a>
-      <a class="example" href="/results?city=bordeaux&days=5&interest=gastro&from=PAR">
-        <div class="dest">Bordeaux · 5 jours</div>
+      <a class="example" data-city="bordeaux" data-days="5" data-interest="gastro" href="#">
+        <div class="dest">Bordeaux (33000) · 5 jours</div>
         <div class="prix">Train + dégustations · devis démo</div>
       </a>
     </div>
   </section>
 
-  <footer class="site-footer">
-    <strong>ORYVANEO</strong> — Agence data : transport, activités, itinéraire<br />
-    Données fictives · pas de compte ni paiement
+  <footer class="site-footer site-footer-rich">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/static/assets/logo.png" alt="ORYVANEO" class="footer-logo" />
+        <p>Voyagez plus loin, dépensez moins — avec un itinéraire qui tient la route.</p>
+      </div>
+      <div>
+        <h3>Produit</h3>
+        <ul>
+          <li><a href="#comment">Comment ça marche</a></li>
+          <li><a href="#exemples">Exemples</a></li>
+          <li><a href="/api/v1/packages/quote?city=lyon&days=4&from=PAR">API devis (démo)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Transparence</h3>
+        <ul>
+          <li>Devis informatif uniquement</li>
+          <li>Pas de compte ni paiement</li>
+          <li>Données fictives / formation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>Projet Data Engineering</li>
+          <li>Sujet Liora — Itinéraire</li>
+          <li>GitHub ORYVANEO</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ORYVANEO — prototype formation</span>
+      <span>Sources cibles : DATAtourisme · tarifs transport démo</span>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      function isoDate(d) {
+        return d.toISOString().slice(0, 10);
+      }
+      const depart = new Date();
+      depart.setDate(depart.getDate() + 14);
+      const ret = new Date(depart);
+      ret.setDate(ret.getDate() + 3);
+      document.getElementById("depart_date").value = isoDate(depart);
+      document.getElementById("return_date").value = isoDate(ret);
+
+      function syncHidden() {
+        const dd = document.getElementById("depart_date").value;
+        const dt = document.getElementById("depart_time").value || "08:30";
+        const rd = document.getElementById("return_date").value;
+        const rt = document.getElementById("return_time").value || "18:30";
+        document.getElementById("depart_at").value = dd + "T" + dt;
+        document.getElementById("return_at").value = rd + "T" + rt;
+      }
+
+      document.getElementById("itinerary-form").addEventListener("submit", function () {
+        syncHidden();
+      });
+
+      document.querySelectorAll("#examples .example").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          const days = Number(el.getAttribute("data-days") || "4");
+          const d0 = new Date();
+          d0.setDate(d0.getDate() + 14);
+          const d1 = new Date(d0);
+          d1.setDate(d1.getDate() + days - 1);
+          const qs =
+            "from=PAR&city=" +
+            el.getAttribute("data-city") +
+            "&interest=" +
+            el.getAttribute("data-interest") +
+            "&depart_at=" +
+            encodeURIComponent(isoDate(d0) + "T08:30") +
+            "&return_at=" +
+            encodeURIComponent(isoDate(d1) + "T18:30");
+          location.href = "/results?" + qs;
+        });
+      });
+
+      syncHidden();
+      document.getElementById("nav-explore").href =
+        "/results?from=PAR&city=lyon&interest=culture&depart_at=" +
+        encodeURIComponent(document.getElementById("depart_at").value) +
+        "&return_at=" +
+        encodeURIComponent(document.getElementById("return_at").value);
+    })();
+  </script>
 </body>
 </html>

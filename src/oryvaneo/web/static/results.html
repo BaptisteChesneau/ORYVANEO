@@ -59,8 +59,11 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <strong>ORYVANEO</strong> — données fictives · pas de compte ni paiement
+  <footer class="site-footer site-footer-rich">
+    <div class="footer-bottom" style="border:none;padding-top:0">
+      <span>© ORYVANEO — prototype formation</span>
+      <span>Devis informatif · pas de compte ni paiement</span>
+    </div>
   </footer>
 
   <script src="/static/js/data.js"></script>
@@ -71,14 +74,31 @@
       const fromLabel = ORYVANEO.fromLabels[q.from] || q.from;
 
       document.getElementById("ctx-edit").href =
-        "/?city=" + q.city + "&days=" + q.days + "&interest=" + q.interest + "&from=" + q.from;
+        "/?city=" +
+        q.city +
+        "&interest=" +
+        q.interest +
+        "&from=" +
+        q.from +
+        "&depart_at=" +
+        encodeURIComponent(q.depart_at || "") +
+        "&return_at=" +
+        encodeURIComponent(q.return_at || "");
 
       const root = document.getElementById("results-list");
       try {
         const quote = await ORYVANEO.fetchQuote(q);
-        document.getElementById("ctx-city").textContent = quote.city_label;
+        document.getElementById("ctx-city").textContent =
+          quote.city_label + " (" + quote.city_postal + ")";
         document.getElementById("ctx-meta").textContent =
-          quote.days + " jours · " + interestLabel + " · depuis " + fromLabel;
+          quote.days +
+          " jours · " +
+          interestLabel +
+          " · " +
+          quote.from_label +
+          " (" +
+          quote.from_postal +
+          ")";
 
         document.getElementById("cost-panel").hidden = false;
         document.getElementById("cost-transport").textContent = ORYVANEO.eur(
@@ -92,11 +112,14 @@
           "≈ " + String(quote.optimization.walk_km_saved_vs_naive).replace(".", ",") + " km";
         document.getElementById("cost-transport-label").textContent =
           quote.transport.label +
-          " · " +
-          quote.transport.mode +
-          " · ~" +
-          quote.transport.duration_hours +
-          " h · source tarifs démo";
+          " · CP " +
+          quote.transport.origin_postal +
+          " → " +
+          quote.transport.destination_postal +
+          " · aller " +
+          ORYVANEO.formatSchedule(quote.schedule.depart_at) +
+          " · retour " +
+          ORYVANEO.formatSchedule(quote.schedule.return_at);
 
         const days = quote.day_plans;
         const toolbar =
@@ -121,12 +144,14 @@
                 q.city +
                 "&day=" +
                 d.day +
-                "&days=" +
-                q.days +
                 "&interest=" +
                 q.interest +
                 "&from=" +
-                q.from;
+                q.from +
+                "&depart_at=" +
+                encodeURIComponent(q.depart_at || quote.schedule.depart_at) +
+                "&return_at=" +
+                encodeURIComponent(q.return_at || quote.schedule.return_at);
               const names = d.activities
                 .map(function (a, i) {
                   return i + 1 + ". " + a.name;

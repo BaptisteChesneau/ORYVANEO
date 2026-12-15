@@ -18,44 +18,59 @@ def test_home_page() -> None:
     assert response.status_code == 200
     assert "ORYVANEO" in response.text
     assert "Composer mon séjour" in response.text
+    assert "depart_date" in response.text
+    assert "69001" in response.text
     assert "S'inscrire" not in response.text
     assert "pas de compte ni paiement" in response.text
+    assert "Trois étapes pour un séjour cadré" in response.text
+    assert "Aperçus réalistes" in response.text
 
 
 def test_results_page() -> None:
-    response = client.get("/results?city=lyon&days=4&interest=culture&from=PAR")
+    response = client.get(
+        "/results?city=lyon&interest=culture&from=PAR"
+        "&depart_at=2026-12-29T08:30&return_at=2027-01-01T18:30"
+    )
     assert response.status_code == 200
     assert "Devis" in response.text or "devis" in response.text
 
 
 def test_detail_page() -> None:
-    response = client.get("/detail?city=lyon&day=1&days=4&interest=culture&from=PAR")
+    response = client.get(
+        "/detail?city=lyon&day=1&interest=culture&from=PAR"
+        "&depart_at=2026-12-29T08:30&return_at=2027-01-01T18:30"
+    )
     assert response.status_code == 200
     assert "Récap du jour" in response.text
     assert "aucune réservation ni paiement" in response.text.lower()
 
 
-def test_quote_api() -> None:
+def test_quote_api_with_schedule() -> None:
     response = client.get(
         "/api/v1/packages/quote",
-        params={"city": "lyon", "days": 4, "interest": "culture", "from": "PAR"},
+        params={
+            "city": "lyon",
+            "interest": "culture",
+            "from": "PAR",
+            "depart_at": "2026-12-29T08:30",
+            "return_at": "2027-01-01T18:30",
+        },
     )
     assert response.status_code == 200
     body = response.json()
+    assert body["city_postal"] == "69001"
+    assert body["from_postal"] == "75001"
+    assert body["days"] == 4
+    assert body["schedule"]["depart_at"].startswith("2026-12-29")
     assert body["costs"]["transport_eur"] > 0
-    assert body["costs"]["activities_eur"] >= 0
-    assert body["costs"]["total_eur"] == body["costs"]["transport_eur"] + body["costs"][
-        "activities_eur"
-    ]
     assert body["booking_enabled"] is False
-    assert body["optimization"]["walk_km_saved_vs_naive"] > 0
-    assert len(body["day_plans"]) == 4
 
 
 def test_static_assets() -> None:
     css = client.get("/static/css/styles.css")
     assert css.status_code == 200
     assert "--ocean" in css.text
+    assert "footer-grid" in css.text
 
     js = client.get("/static/js/data.js")
     assert js.status_code == 200

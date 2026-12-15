@@ -9,16 +9,24 @@ Sans réservation ni paiement réel.
 
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
+
 from pydantic import BaseModel, Field
 
 
 class TransportLeg(BaseModel):
     mode: str = Field(description="train | coach | flight_lowcost | carshare")
     origin: str
+    origin_label: str = ""
+    origin_postal: str = ""
     destination: str
+    destination_label: str = ""
+    destination_postal: str = ""
     label: str
     price_eur: float
     duration_hours: float
+    depart_at: str | None = None
+    return_at: str | None = None
 
 
 class Activity(BaseModel):
@@ -51,9 +59,14 @@ class PackageQuote(BaseModel):
 
     city: str
     city_label: str
+    city_postal: str
     days: int
     interest: str
     from_code: str
+    from_label: str
+    from_postal: str
+    depart_at: str
+    return_at: str
     transport: TransportLeg
     day_plans: list[DayPlan]
     walk_km_total: float
@@ -73,9 +86,16 @@ class PackageQuote(BaseModel):
         return {
             "city": self.city,
             "city_label": self.city_label,
+            "city_postal": self.city_postal,
             "days": self.days,
             "interest": self.interest,
             "from_code": self.from_code,
+            "from_label": self.from_label,
+            "from_postal": self.from_postal,
+            "schedule": {
+                "depart_at": self.depart_at,
+                "return_at": self.return_at,
+            },
             "transport": self.transport.model_dump(),
             "costs": {
                 "transport_eur": self.transport.price_eur,
@@ -117,46 +137,25 @@ def _a(
 
 # --- Fixtures démo (remplacées plus tard par DATAtourisme + Neo4j + tarifs) ---
 
-_CITY_LABELS = {
-    "lyon": "Lyon",
-    "nantes": "Nantes",
-    "bordeaux": "Bordeaux",
-    "marseille": "Marseille",
+_CITY_META = {
+    "lyon": {"label": "Lyon", "postal": "69001", "code": "LYS"},
+    "nantes": {"label": "Nantes", "postal": "44000", "code": "NTE"},
+    "bordeaux": {"label": "Bordeaux", "postal": "33000", "code": "BOD"},
+    "marseille": {"label": "Marseille", "postal": "13001", "code": "MRS"},
 }
 
-_TRANSPORT: dict[str, TransportLeg] = {
-    "lyon": TransportLeg(
-        mode="train",
-        origin="PAR",
-        destination="LYS",
-        label="Train Paris → Lyon (AR)",
-        price_eur=78.0,
-        duration_hours=2.0,
-    ),
-    "nantes": TransportLeg(
-        mode="train",
-        origin="PAR",
-        destination="NTE",
-        label="Train Paris → Nantes (AR)",
-        price_eur=64.0,
-        duration_hours=2.2,
-    ),
-    "bordeaux": TransportLeg(
-        mode="train",
-        origin="PAR",
-        destination="BOD",
-        label="Train Paris → Bordeaux (AR)",
-        price_eur=89.0,
-        duration_hours=2.1,
-    ),
-    "marseille": TransportLeg(
-        mode="train",
-        origin="PAR",
-        destination="MRS",
-        label="Train Paris → Marseille (AR)",
-        price_eur=95.0,
-        duration_hours=3.2,
-    ),
+_FROM_META = {
+    "PAR": {"label": "Paris", "postal": "75001"},
+    "LYS": {"label": "Lyon", "postal": "69001"},
+    "NCE": {"label": "Nice", "postal": "06000"},
+    "TLS": {"label": "Toulouse", "postal": "31000"},
+}
+
+_TRANSPORT_PRICES: dict[str, tuple[float, float]] = {
+    "lyon": (78.0, 2.0),
+    "nantes": (64.0, 2.2),
+    "bordeaux": (89.0, 2.1),
+    "marseille": (95.0, 3.2),
 }
 
 _DAYS: dict[str, list[DayPlan]] = {
@@ -321,25 +320,75 @@ _DAYS: dict[str, list[DayPlan]] = {
 }
 
 
+def _parse_dt(value: str | None, fallback: datetime) -> datetime:
+    if not value:
+        return fallback
+    try:
+        return datetime.fromisoformat(value)
+    except ValueError:
+        return fallback
+
+
+def _days_between(depart: datetime, ret: datetime) -> int:
+    delta = (ret.date() - depart.date()).days + 1
+    return max(1, min(7, delta))
+
+
 def build_demo_quote(
     city: str = "lyon",
-    days: int = 4,
+    days: int | None = 4,
     interest: str = "culture",
     from_code: str = "PAR",
+    depart_at: str | None = None,
+    return_at: str | None = None,
 ) -> PackageQuote:
     """Construit un devis démo (fixtures). Remplacer par services ingestion/ML."""
     key = city if city in _DAYS else "lyon"
-    plans = _DAYS[key][: max(1, min(days, len(_DAYS[key])))]
-    transport = _TRANSPORT[key].model_copy()
-    transport.origin = from_code
+    origin = from_code if from_code in _FROM_META else "PAR"
+    city_meta = _CITY_META[key]
+    from_meta = _FROM_META[origin]
+
+    base_day = date.today() + timedelta(days=14)
+    default_depart = datetime.combine(base_day, datetime.min.time()).replace(
+        hour=8,
+        minute=30,
+    )
+    depart = _parse_dt(depart_at, default_depart)
+    default_return = depart + timedelta(days=max(1, (days or 4) - 1), hours=10)
+    ret = _parse_dt(return_at, default_return)
+    if ret <= depart:
+        ret = depart + timedelta(days=3, hours=10)
+
+    n_days = _days_between(depart, ret)
+    plans = _DAYS[key][: max(1, min(n_days, len(_DAYS[key])))]
+    price, hours = _TRANSPORT_PRICES[key]
+    transport = TransportLeg(
+        mode="train",
+        origin=origin,
+        origin_label=from_meta["label"],
+        origin_postal=from_meta["postal"],
+        destination=city_meta["code"],
+        destination_label=city_meta["label"],
+        destination_postal=city_meta["postal"],
+        label=f"Train {from_meta['label']} → {city_meta['label']} (AR)",
+        price_eur=price,
+        duration_hours=hours,
+        depart_at=depart.isoformat(timespec="minutes"),
+        return_at=ret.isoformat(timespec="minutes"),
+    )
     walk_total = round(sum(p.walk_km for p in plans), 2)
     saved = round(max(0.8, walk_total * 0.22), 2)
     return PackageQuote(
         city=key,
-        city_label=_CITY_LABELS[key],
+        city_label=city_meta["label"],
+        city_postal=city_meta["postal"],
         days=len(plans),
         interest=interest,
-        from_code=from_code,
+        from_code=origin,
+        from_label=from_meta["label"],
+        from_postal=from_meta["postal"],
+        depart_at=transport.depart_at or "",
+        return_at=transport.return_at or "",
         transport=transport,
         day_plans=plans,
         walk_km_total=walk_total,

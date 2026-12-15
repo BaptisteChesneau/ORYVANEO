@@ -59,12 +59,14 @@
       const qs =
         "city=" +
         q.city +
-        "&days=" +
-        q.days +
         "&interest=" +
         q.interest +
         "&from=" +
-        q.from;
+        q.from +
+        "&depart_at=" +
+        encodeURIComponent(q.depart_at || "") +
+        "&return_at=" +
+        encodeURIComponent(q.return_at || "");
       const resultsHref = "/results?" + qs;
       document.getElementById("nav-results").href = resultsHref;
       document.getElementById("crumb-results").href = resultsHref;
