@@ -217,29 +217,17 @@ a:hover {
   }
 }
 
-.hero-eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lagon);
-  margin-bottom: 0.85rem;
-}
-
-.hero-mark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 6.2vw, 4.5rem);
-  letter-spacing: 0.1em;
-  line-height: 1.02;
-  margin-bottom: 0.75rem;
+.hero-logo {
+  height: clamp(2.75rem, 5.5vw, 3.75rem);
+  width: auto;
+  margin-bottom: 1rem;
+  filter: none;
 }
 
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
   line-height: 1.25;
   max-width: 22ch;
   margin-bottom: 0.7rem;
@@ -305,12 +293,6 @@ a:hover {
   border-radius: 0;
   padding-inline: 1.5rem;
   white-space: nowrap;
-}
-
-.hero-trust {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: rgba(232, 241, 244, 0.85);
 }
 
 .section {
