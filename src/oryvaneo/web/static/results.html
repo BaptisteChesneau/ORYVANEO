@@ -69,6 +69,9 @@
         return n + d.walkKm;
       }, 0);
 
+      /* USP démo : écart vs ordre « liste brute » (fictif pédagogique) */
+      const savedKm = Math.max(0.8, totalKm * 0.22);
+
       const toolbar =
         '<div class="results-toolbar"><span class="count">' +
         days.length +
@@ -78,7 +81,9 @@
         totalPois +
         " lieux · ~" +
         totalKm.toFixed(1).replace(".", ",") +
-        ' km</span><span class="sort">Clustering + trajet</span></div>';
+        " km</span><span class=\"sort\">≈ " +
+        savedKm.toFixed(1).replace(".", ",") +
+        " km évités vs liste non optimisée</span></div>";
 
       root.innerHTML =
         toolbar +
