@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORYVANEO — Voyagez plus loin, dépensez moins</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header is-home">
+    <a class="brand" href="/">
+      <img src="/static/assets/logo.jpg" alt="" />
+      <span>ORYVANEO</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#comment">Comment ça marche</a>
+      <a class="hide-sm" href="#exemples">Exemples</a>
+      <a href="/results?budget=450&from=PAR&nights=7">Explorer</a>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" role="img" aria-label="Côte méditerranéenne au soleil couchant"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Le voyage commence par votre budget</p>
+      <p class="hero-mark">ORYVANEO</p>
+      <h1>Voyagez plus loin, <span class="accent">dépensez moins.</span></h1>
+      <p class="lede">
+        Fixez votre plafond. Nous combinons transport et hébergement pour vous proposer
+        les meilleurs séjours, sans le dépasser.
+      </p>
+      <form class="budget-band" action="/results" method="get" id="budget-form">
+        <label>Mon budget max
+          <input type="number" name="budget" id="budget" value="450" min="150" max="2000" required />
+        </label>
+        <label>Départ
+          <select name="from" id="from">
+            <option value="PAR" selected>Paris</option>
+            <option value="LYS">Lyon</option>
+            <option value="NCE">Nice</option>
+            <option value="TLS">Toulouse</option>
+          </select>
+        </label>
+        <label>Durée
+          <select name="nights" id="nights">
+            <option value="3">3 nuits</option>
+            <option value="5">5 nuits</option>
+            <option value="7" selected>7 nuits</option>
+            <option value="10">10 nuits</option>
+            <option value="14">14 nuits</option>
+          </select>
+        </label>
+        <button class="btn btn-soleil" type="submit">Trouver mon séjour →</button>
+      </form>
+      <p class="hero-trust">✓ Résultats transparents : vous voyez toujours ce qu’il vous reste.</p>
+    </div>
+  </section>
+
+  <section class="section" id="comment">
+    <h2>Comment ça marche</h2>
+    <p class="support">Trois gestes. Aucune réservation réelle dans ce prototype de formation.</p>
+    <div class="steps">
+      <div>
+        <div class="step-num">01</div>
+        <h3>Posez votre budget</h3>
+        <p>Le plafond guide toute la recherche — pas l’inverse.</p>
+      </div>
+      <div>
+        <div class="step-num">02</div>
+        <h3>On matche les combinaisons</h3>
+        <p>Transport + hébergement européens, 3 à 14 nuits.</p>
+      </div>
+      <div>
+        <div class="step-num">03</div>
+        <h3>Vous choisissez</h3>
+        <p>Comparez le total et le reste de budget, en toute transparence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exemples">
+    <h2>Exemples de budgets</h2>
+    <p class="support">Illustrations fictives — cliquez pour voir le flux résultats.</p>
+    <div class="examples">
+      <a class="example" href="/results?budget=420&from=PAR&nights=7">
+        <div class="dest">Lisbonne · 7 nuits</div>
+        <div class="prix">~ 412 €</div>
+      </a>
+      <a class="example" href="/results?budget=350&from=PAR&nights=5">
+        <div class="dest">Prague · 5 nuits</div>
+        <div class="prix">~ 307 €</div>
+      </a>
+      <a class="example" href="/results?budget=500&from=LYS&nights=7">
+        <div class="dest">Athènes · 7 nuits</div>
+        <div class="prix">~ 486 €</div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <strong>ORYVANEO</strong> — Voyagez plus loin, dépensez moins.<br />
+    Prototype formation · données fictives · pas de compte ni paiement
+  </footer>
+</body>
+</html>

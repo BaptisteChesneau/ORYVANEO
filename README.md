@@ -2,7 +2,7 @@
 
 **Voyagez plus loin, dépensez moins.**
 
-Agence de voyages low cost intelligente. Le client indique son budget ; la plateforme recommande les meilleures combinaisons transport + hébergement (périmètre formation : Europe, départs France, 3–14 nuits). Prototype **sans réservation ni paiement réel**.
+Agence de voyages low cost intelligente. Le client indique son budget ; la plateforme recommande les meilleures combinaisons transport + hébergement (périmètre formation : Europe, départs France, 3–14 nuits). Prototype **sans réservation ni paiement réel**, **sans compte utilisateur**.
 
 ## Concept
 
@@ -20,7 +20,7 @@ src/oryvaneo/
   etl/         # nettoyage, transformations
   ml/          # features, scoring, OR-Tools
   api/         # FastAPI (recommandations)
-  web/         # front démo (à venir)
+  web/         # front démo FastAPI + static (Home / Résultats / Détail)
 data/samples/  # fixtures légères (données réelles gitignored)
 notebooks/     # explorations
 docs/          # CDC, charte, brand
@@ -50,6 +50,31 @@ Vérification rapide :
 ruff check .
 pytest -q
 ```
+
+## Front démo (local)
+
+Pages **Home → Résultats → Détail**, budget-first, données fictives (pas d’auth, pas de paiement).
+
+```bash
+# après pip install -e ".[dev]"
+uvicorn oryvaneo.web.app:app --reload --host 127.0.0.1 --port 8000
+# ou :
+python -m oryvaneo.web
+# ou :
+oryvaneo-web
+```
+
+Ouvrir http://127.0.0.1:8000/
+
+| Route | Page |
+| --- | --- |
+| `/` | Accueil (hero + formulaire budget) |
+| `/results?budget=450&from=PAR&nights=7` | Liste des séjours sous plafond |
+| `/detail?id=lis&budget=450&from=PAR&nights=7` | Récap transport + hébergement |
+| `/static/…` | CSS, JS, logo, hero |
+| `/health` | Smoke JSON |
+
+Charte : Océan / Lagon / Soleil · typos Sora / Source Sans 3 / IBM Plex Mono · logo B Trajectoire.
 
 ## Contribution
 

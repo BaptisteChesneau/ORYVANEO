@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORYVANEO — Détail séjour</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/static/assets/logo.jpg" alt="" />
+      <span>ORYVANEO</span>
+    </a>
+    <nav><a id="nav-results" href="/results">Résultats</a></nav>
+  </header>
+
+  <div class="detail-hero-band">
+    <p class="crumb">
+      <a id="crumb-results" href="/results">Résultats</a>
+      › <span id="crumb-city">—</span>
+    </p>
+    <h1 id="title">—</h1>
+    <div class="detail-meta">
+      <span class="badge-score" id="score-badge">Score —</span>
+      <span id="subtitle">—</span>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-visual">
+      <img src="/static/assets/hero-ocean-soleil.jpg" alt="Ambiance destination" />
+      <span class="caption" id="visual-caption">—</span>
+    </div>
+    <aside class="budget-recap">
+      <h2>Récap budget</h2>
+      <div class="line"><span>Transport (aller-retour)</span><span class="mono" id="p-transport">—</span></div>
+      <div class="line"><span>Hébergement</span><span class="mono" id="p-lodging">—</span></div>
+      <div class="line total"><span>Total</span><span class="mono" id="p-total">—</span></div>
+      <div class="line"><span>Budget annoncé</span><span class="mono" id="p-budget">—</span></div>
+      <div class="line rest"><span>Reste</span><span class="mono" id="p-rest">—</span></div>
+      <a class="btn btn-lagon" id="btn-back" href="/results" style="width:100%;margin-top:1.25rem">
+        Retour résultats
+      </a>
+      <p class="note">Prototype formation — aucune réservation ni paiement réel.</p>
+    </aside>
+  </div>
+
+  <div class="blocks">
+    <div class="block">
+      <h3>Transport</h3>
+      <p id="d-transport">—</p>
+    </div>
+    <div class="block">
+      <h3>Hébergement</h3>
+      <p id="d-lodging">—</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <strong>ORYVANEO</strong> — Voyagez plus loin, dépensez moins.
+  </footer>
+
+  <script src="/static/js/data.js"></script>
+  <script>
+    (function () {
+      const q = ORYVANEO.parseQuery();
+      const id = new URLSearchParams(location.search).get("id") || "lis";
+      const d = ORYVANEO.byId(id);
+      const total = ORYVANEO.total(d);
+      const rest = q.budget - total;
+      const qs =
+        "budget=" + q.budget + "&from=" + q.from + "&nights=" + q.nights;
+      const resultsHref = "/results?" + qs;
+
+      document.getElementById("nav-results").href = resultsHref;
+      document.getElementById("crumb-results").href = resultsHref;
+      document.getElementById("btn-back").href = resultsHref;
+      document.getElementById("crumb-city").textContent =
+        d.city + " · " + d.nights + " nuits";
+      document.getElementById("title").textContent = d.city + ", sans dépasser.";
+      document.getElementById("score-badge").textContent = "Score " + d.score;
+      document.getElementById("subtitle").innerHTML =
+        "Il vous reste <span class=\"soleil-accent\">" +
+        rest +
+        " €</span> sur " +
+        q.budget +
+        " € · Impact carbone " +
+        (d.carbon || "—");
+      document.getElementById("visual-caption").textContent =
+        d.city + " · " + d.country;
+      document.getElementById("p-transport").textContent = d.transportPrice + " €";
+      document.getElementById("p-lodging").textContent = d.lodgingPrice + " €";
+      document.getElementById("p-total").textContent = total + " €";
+      document.getElementById("p-budget").textContent = q.budget + " €";
+      document.getElementById("p-rest").textContent = "+" + rest + " €";
+      document.getElementById("d-transport").textContent = d.transportDetail;
+      document.getElementById("d-lodging").textContent = d.lodgingDetail;
+      document.title = "ORYVANEO — " + d.city;
+    })();
+  </script>
+</body>
+</html>
