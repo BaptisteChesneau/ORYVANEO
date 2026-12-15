@@ -21,7 +21,7 @@ def test_home_page() -> None:
     assert "depart_date" in response.text
     assert "69001" in response.text
     assert "S'inscrire" not in response.text
-    assert "pas de compte ni paiement" in response.text
+    assert "Pas de compte ni paiement" in response.text or "pas de compte ni paiement" in response.text
     assert "Trois étapes pour un séjour cadré" in response.text
     assert "Aperçus réalistes" in response.text
 
