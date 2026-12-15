@@ -233,7 +233,8 @@ a:hover {
 
 .hero .lede {
   font-size: 1.05rem;
-  max-width: 42ch;
+  max-width: none;
+  white-space: nowrap;
   color: var(--ecume);
   margin-bottom: 1.6rem;
   opacity: 0.95;
