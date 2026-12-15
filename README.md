@@ -53,7 +53,7 @@ pytest -q
 
 ## Front démo (local)
 
-Pages **Home → Résultats → Détail**, budget-first, données fictives (pas d’auth, pas de paiement).
+Pages **Home → Itinéraire (jours) → Détail jour**, sujet Liora *Itinéraire de vacances*, données fictives (pas d’auth, pas de paiement).
 
 ```bash
 # après pip install -e ".[dev]"
@@ -68,9 +68,9 @@ Ouvrir http://127.0.0.1:8000/
 
 | Route | Page |
 | --- | --- |
-| `/` | Accueil (hero + formulaire budget) |
-| `/results?budget=450&from=PAR&nights=7` | Liste des séjours sous plafond |
-| `/detail?id=lis&budget=450&from=PAR&nights=7` | Récap transport + hébergement |
+| `/` | Accueil (ville + durée + envies) |
+| `/results?city=lyon&days=4&interest=culture` | Itinéraire jour par jour |
+| `/detail?city=lyon&day=1&days=4&interest=culture` | Détail d’une journée |
 | `/static/…` | CSS, JS, logo, hero |
 | `/health` | Smoke JSON |
 

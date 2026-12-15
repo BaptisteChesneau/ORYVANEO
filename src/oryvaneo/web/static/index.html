@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ORYVANEO — Voyagez plus loin, dépensez moins</title>
+  <title>ORYVANEO — Itinéraire jour par jour</title>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
@@ -15,85 +15,89 @@
     <nav>
       <a class="hide-sm" href="#comment">Comment ça marche</a>
       <a class="hide-sm" href="#exemples">Exemples</a>
-      <a href="/results?budget=450&from=PAR&nights=7">Explorer</a>
+      <a href="/results?city=lyon&days=4&interest=culture">Explorer</a>
     </nav>
   </header>
 
   <section class="hero" aria-label="Hero">
     <div class="hero-bg" role="img" aria-label="Côte méditerranéenne au soleil couchant"></div>
     <div class="hero-inner">
-      <h1>Voyagez plus loin, <span class="accent">dépensez moins.</span></h1>
-      <p class="lede">Vous fixez le plafond. On trouve le séjour.</p>
-      <form class="budget-band" action="/results" method="get" id="budget-form">
-        <label>Mon budget max
-          <input type="number" name="budget" id="budget" value="450" min="150" max="2000" required />
-        </label>
-        <label>Départ
-          <select name="from" id="from">
-            <option value="PAR" selected>Paris</option>
-            <option value="LYS">Lyon</option>
-            <option value="NCE">Nice</option>
-            <option value="TLS">Toulouse</option>
+      <h1>Un itinéraire clair, <span class="accent">jour par jour.</span></h1>
+      <p class="lede">Ville, durée, envies — on regroupe les lieux et on coupe les zigzags.</p>
+      <form class="budget-band" action="/results" method="get" id="itinerary-form">
+        <label>Ville
+          <select name="city" id="city">
+            <option value="lyon" selected>Lyon</option>
+            <option value="nantes">Nantes</option>
+            <option value="bordeaux">Bordeaux</option>
+            <option value="marseille">Marseille</option>
           </select>
         </label>
         <label>Durée
-          <select name="nights" id="nights">
-            <option value="3">3 nuits</option>
-            <option value="5">5 nuits</option>
-            <option value="7" selected>7 nuits</option>
-            <option value="10">10 nuits</option>
-            <option value="14">14 nuits</option>
+          <select name="days" id="days">
+            <option value="3">3 jours</option>
+            <option value="4" selected>4 jours</option>
+            <option value="5">5 jours</option>
+            <option value="7">7 jours</option>
           </select>
         </label>
-        <button class="btn btn-soleil" type="submit">Trouver mon séjour →</button>
+        <label>Envies
+          <select name="interest" id="interest">
+            <option value="culture" selected>Culture</option>
+            <option value="gastro">Gastronomie</option>
+            <option value="nature">Nature</option>
+            <option value="mix">Un peu de tout</option>
+          </select>
+        </label>
+        <button class="btn btn-soleil" type="submit">Créer mon itinéraire →</button>
       </form>
     </div>
   </section>
 
   <section class="section" id="comment">
     <h2>Comment ça marche</h2>
-    <p class="support">Trois gestes. Aucune réservation réelle dans ce prototype de formation.</p>
+    <p class="support">Trois étapes. Prototype formation — aucune réservation.</p>
     <div class="steps">
       <div>
         <div class="step-num">01</div>
-        <h3>Posez votre budget</h3>
-        <p>Le plafond guide toute la recherche — pas l’inverse.</p>
+        <h3>Posez le cadre</h3>
+        <p>Ville, nombre de jours, centres d’intérêt.</p>
       </div>
       <div>
         <div class="step-num">02</div>
-        <h3>On matche les combinaisons</h3>
-        <p>Transport + hébergement européens, 3 à 14 nuits.</p>
+        <h3>On regroupe les lieux</h3>
+        <p>Des journées cohérentes, proches les unes des autres.</p>
       </div>
       <div>
         <div class="step-num">03</div>
-        <h3>Vous choisissez</h3>
-        <p>Comparez le total et le reste de budget, en toute transparence.</p>
+        <h3>Vous suivez l’ordre</h3>
+        <p>Trajet minimisé, visible jour par jour sur la carte.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="exemples">
-    <h2>Exemples de budgets</h2>
-    <p class="support">Illustrations fictives — cliquez pour voir le flux résultats.</p>
+    <h2>Exemples d’itinéraires</h2>
+    <p class="support">Données fictives — aperçu du parcours résultats.</p>
     <div class="examples">
-      <a class="example" href="/results?budget=420&from=PAR&nights=7">
-        <div class="dest">Lisbonne · 7 nuits</div>
-        <div class="prix">~ 412 €</div>
+      <a class="example" href="/results?city=lyon&days=4&interest=culture">
+        <div class="dest">Lyon · 4 jours</div>
+        <div class="prix">Culture · ~12 lieux</div>
       </a>
-      <a class="example" href="/results?budget=350&from=PAR&nights=5">
-        <div class="dest">Prague · 5 nuits</div>
-        <div class="prix">~ 307 €</div>
+      <a class="example" href="/results?city=nantes&days=3&interest=mix">
+        <div class="dest">Nantes · 3 jours</div>
+        <div class="prix">Mix · ~9 lieux</div>
       </a>
-      <a class="example" href="/results?budget=500&from=LYS&nights=7">
-        <div class="dest">Athènes · 7 nuits</div>
-        <div class="prix">~ 486 €</div>
+      <a class="example" href="/results?city=bordeaux&days=5&interest=gastro">
+        <div class="dest">Bordeaux · 5 jours</div>
+        <div class="prix">Gastro · ~15 lieux</div>
       </a>
     </div>
   </section>
 
   <footer class="site-footer">
-    <strong>ORYVANEO</strong> — Voyagez plus loin, dépensez moins.<br />
-    Prototype formation · données fictives · pas de compte ni paiement
+    <strong>ORYVANEO</strong> — Itinéraires intelligents · formation Data Engineering<br />
+    Données fictives · pas de compte ni paiement
   </footer>
 </body>
 </html>

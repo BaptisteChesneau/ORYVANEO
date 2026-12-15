@@ -427,6 +427,37 @@ a:hover {
   margin-bottom: 0.85rem;
 }
 
+.map-placeholder {
+  min-height: 220px;
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, rgba(14, 58, 79, 0.92), rgba(31, 184, 168, 0.45)),
+    url("../assets/hero-ocean-soleil.jpg") center / cover;
+  color: var(--blanc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.map-placeholder .map-note {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.map-foot {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: rgba(11, 28, 36, 0.55);
+}
+
 .filters label {
   display: flex;
   gap: 0.5rem;
