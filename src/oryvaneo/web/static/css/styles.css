@@ -94,7 +94,7 @@ a:hover {
 }
 
 .site-header .brand img {
-  height: 52px;
+  height: 56px;
   width: auto;
   background: transparent;
   border-radius: 0;
@@ -103,7 +103,7 @@ a:hover {
 
 @media (min-width: 821px) {
   .site-header .brand img {
-    height: 60px;
+    height: 64px;
   }
 }
 
@@ -217,17 +217,10 @@ a:hover {
   }
 }
 
-.hero-logo {
-  height: clamp(2.75rem, 5.5vw, 3.75rem);
-  width: auto;
-  margin-bottom: 1rem;
-  filter: none;
-}
-
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
   line-height: 1.25;
   max-width: 22ch;
   margin-bottom: 0.7rem;
