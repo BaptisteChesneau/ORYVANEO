@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ORYVANEO — Jour</title>
+  <title>ORYVANEO - Jour</title>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
@@ -18,37 +18,37 @@
   <div class="detail-hero-band">
     <p class="crumb">
       <a id="crumb-results" href="/results">Devis</a>
-      › <span id="crumb-day">—</span>
+      › <span id="crumb-day">-</span>
     </p>
-    <h1 id="title">—</h1>
+    <h1 id="title">-</h1>
     <div class="detail-meta">
-      <span class="badge-score on-dark" id="score-badge">Jour —</span>
-      <span id="subtitle">—</span>
+      <span class="badge-score on-dark" id="score-badge">Jour -</span>
+      <span id="subtitle">-</span>
     </div>
   </div>
 
   <div class="detail-grid">
     <div class="detail-visual">
       <img src="/static/assets/hero-ocean-soleil.jpg" alt="Ambiance destination" />
-      <span class="caption" id="visual-caption">—</span>
+      <span class="caption" id="visual-caption">-</span>
     </div>
     <aside class="budget-recap">
       <h2>Récap du jour</h2>
-      <div class="line"><span>Activités</span><span class="mono" id="p-pois">—</span></div>
-      <div class="line"><span>Coût activités</span><span class="mono" id="p-act-cost">—</span></div>
-      <div class="line"><span>Marche estimée</span><span class="mono" id="p-walk">—</span></div>
-      <div class="line total"><span>Temps sur place</span><span class="mono" id="p-time">—</span></div>
+      <div class="line"><span>Activités</span><span class="mono" id="p-pois">-</span></div>
+      <div class="line"><span>Coût activités</span><span class="mono" id="p-act-cost">-</span></div>
+      <div class="line"><span>Marche estimée</span><span class="mono" id="p-walk">-</span></div>
+      <div class="line total"><span>Temps sur place</span><span class="mono" id="p-time">-</span></div>
       <a class="btn btn-lagon" id="btn-back" href="/results" style="width:100%;margin-top:1.25rem">
         Retour devis
       </a>
-      <p class="note">Prototype — aucune réservation ni paiement réel. Transport au niveau séjour.</p>
+      <p class="note">Prototype - aucune réservation ni paiement réel. Transport au niveau séjour.</p>
     </aside>
   </div>
 
   <div class="blocks" id="poi-blocks"></div>
 
   <footer class="site-footer">
-    <strong>ORYVANEO</strong> — transport + activités + ordre optimisé
+    <strong>ORYVANEO</strong> - transport + activités + ordre optimisé
   </footer>
 
   <script src="/static/js/data.js"></script>
@@ -116,7 +116,7 @@
             );
           })
           .join("");
-        document.title = "ORYVANEO — Jour " + d.day + " · " + quote.city_label;
+        document.title = "ORYVANEO - Jour " + d.day + " · " + quote.city_label;
       } catch (e) {
         document.getElementById("title").textContent = "Erreur de chargement";
       }

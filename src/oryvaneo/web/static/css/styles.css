@@ -164,7 +164,7 @@ a:hover {
   color: var(--nuit);
 }
 
-/* —— Home hero —— */
+/* -- Home hero -- */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -592,7 +592,7 @@ a:hover {
   color: var(--blanc);
 }
 
-/* —— Results —— */
+/* -- Results -- */
 .context-bar {
   background: var(--blanc);
   border-bottom: 1px solid rgba(14, 58, 79, 0.12);
@@ -792,7 +792,7 @@ a:hover {
   font-size: 0.8rem;
 }
 
-/* —— Detail —— */
+/* -- Detail -- */
 .detail-hero-band {
   background: var(--ocean);
   color: var(--blanc);

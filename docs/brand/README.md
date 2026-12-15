@@ -1,15 +1,15 @@
-# ORYVANEO — Brand
+# ORYVANEO - Brand
 
 Slogan historique : **Voyagez plus loin, dépensez moins.** (à recalibrer pour l’itinéraire Liora)
 
 ## Logo
 
-**B — Trajectoire** (retenu) :
+**B - Trajectoire** (retenu) :
 
 | Fichier | Usage |
 | --- | --- |
-| [`oryvaneo-logo-b-trajectoire.png`](oryvaneo-logo-b-trajectoire.png) | Fond transparent, wordmark océan — fonds clairs |
-| [`oryvaneo-logo-b-trajectoire-on-dark.png`](oryvaneo-logo-b-trajectoire-on-dark.png) | Fond transparent, wordmark blanc — headers / hero sombre |
+| [`oryvaneo-logo-b-trajectoire.png`](oryvaneo-logo-b-trajectoire.png) | Fond transparent, wordmark océan - fonds clairs |
+| [`oryvaneo-logo-b-trajectoire-on-dark.png`](oryvaneo-logo-b-trajectoire-on-dark.png) | Fond transparent, wordmark blanc - headers / hero sombre |
 | `oryvaneo-logo-b-trajectoire.jpg` | Archive source (fond clair, non transparent) |
 
 Affichage header recommandé : **~52–60 px** de hauteur, **sans** pavé blanc derrière.
@@ -27,8 +27,8 @@ Affichage header recommandé : **~52–60 px** de hauteur, **sans** pavé blanc 
 
 ## Typographies
 
-- **Sora** — titres
-- **Source Sans 3** — corps / UI
-- **IBM Plex Mono** — prix / métriques
+- **Sora** - titres
+- **Source Sans 3** - corps / UI
+- **IBM Plex Mono** - prix / métriques
 
 Charte détaillée : [`../brand-identity.md`](../brand-identity.md).

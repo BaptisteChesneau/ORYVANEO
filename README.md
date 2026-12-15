@@ -80,7 +80,7 @@ Charte : Océan / Lagon / Soleil · typos Sora / Source Sans 3 / IBM Plex Mono �
 
 1. Travailler sur une branche depuis `main`.
 2. Respecter Ruff + tests avant ouverture de PR.
-3. Ne jamais committer de secrets (clés API, `.env`) — utiliser `.env.example` uniquement.
+3. Ne jamais committer de secrets (clés API, `.env`) - utiliser `.env.example` uniquement.
 4. Pas de scraping de sites tarifaires sans validation mentor + respect CGU.
 
 ## Licence / statut

@@ -1,4 +1,4 @@
-# ORYVANEO — Contexte du projet
+# ORYVANEO - Contexte du projet
 
 ## Identité
 
@@ -42,7 +42,7 @@ Prototype sans réservation ni paiement réel.
 
 Détail : `docs/brand-identity.md`.
 
-## Charte graphique (**retenue** — cible budget)
+## Charte graphique (**retenue** - cible budget)
 
 | Couleur | Hex | Rôle |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Charte : `docs/brand-identity.md`.
 
 ## Logo (**retenu**)
 
-**B — Trajectoire** : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`  
+**B - Trajectoire** : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`  
 (A et C archivés hors dépôt, store projet `media/brand/`.)
 
 ## Dépôt GitHub
@@ -77,7 +77,7 @@ Python, Requests, Beautiful Soup, Pandas, NumPy, PySpark, Airflow, PostgreSQL, S
 
 - [x] Slogan Voyagez plus loin, dépensez moins.
 - [x] Palette + typographies (cible budget)
-- [x] Concept logo B — Trajectoire
+- [x] Concept logo B - Trajectoire
 - [ ] Accès API tarifaires (Amadeus, etc.)
 - [ ] Composition de l’équipe et vœux catalogue formation
 - [ ] Cahier des charges validé avec mentor

@@ -1,4 +1,4 @@
-/* Client démo — charge le devis via API (source Python domain/). */
+/* Client démo - charge le devis via API (source Python domain/). */
 window.ORYVANEO = {
   cityLabels: {
     lyon: "Lyon",
@@ -50,7 +50,7 @@ window.ORYVANEO = {
   },
 
   formatSchedule: function (iso) {
-    if (!iso) return "—";
+    if (!iso) return "-";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
     return d.toLocaleString("fr-FR", {

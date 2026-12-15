@@ -1,4 +1,4 @@
-"""Smoke tests — le package s'importe et expose une version."""
+"""Smoke tests - le package s'importe et expose une version."""
 
 from oryvaneo import __version__
 

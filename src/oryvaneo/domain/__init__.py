@@ -1,4 +1,4 @@
-"""Modèle métier ORYVANEO — paquet séjour type agence + itinéraire optimisé."""
+"""Modèle métier ORYVANEO - paquet séjour type agence + itinéraire optimisé."""
 
 from oryvaneo.domain.package import (
     Activity,

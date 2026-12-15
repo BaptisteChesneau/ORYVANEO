@@ -18,7 +18,7 @@ def quote_package(
     depart_at: str | None = Query(None, description="ISO départ (date+heure)"),
     return_at: str | None = Query(None, description="ISO retour (date+heure)"),
 ) -> dict:
-    """Devis démo façon agence — pas de réservation réelle."""
+    """Devis démo façon agence - pas de réservation réelle."""
     quote = build_demo_quote(
         city=city,
         days=days,

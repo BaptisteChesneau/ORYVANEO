@@ -1,4 +1,4 @@
-# UX — pointeurs Library
+# UX - pointeurs Library
 
 Les livrables UX (zoning → prototype) vivent dans la **Cursor Project Library** (priorité), pas dans ce dépôt produit.
 
@@ -31,6 +31,6 @@ cd media/ux/prototype
 python3 -m http.server 8765
 ```
 
-Puis ouvrir http://127.0.0.1:8765/ — parcours Home → Résultats → Détail (données fictives budget).
+Puis ouvrir http://127.0.0.1:8765/ - parcours Home → Résultats → Détail (données fictives budget).
 
 Charte et logo : `docs/brand-identity.md`, `docs/brand/`.

@@ -1,6 +1,6 @@
-# ORYVANEO — Cahier des charges (brouillon)
+# ORYVANEO - Cahier des charges (brouillon)
 
-> Statut : **brouillon — à valider avec mentor**  
+> Statut : **brouillon - à valider avec mentor**  
 > Équipe cible : 3–4 personnes · Formation Data Engineering  
 > Prototype : **sans réservation ni paiement réel**
 
@@ -40,7 +40,7 @@ Questions ouvertes (risques) : accès API Amadeus / équivalents, quotas, CGU sc
 
 Règle : **pas de scraping de sites tarifaires** sans validation mentor + respect CGU. Priorité aux API et jeux de données contrôlés.
 
-## 5. Architecture — 5 étapes formation
+## 5. Architecture - 5 étapes formation
 
 | Étape | Contenu | Livrable type |
 | --- | --- | --- |

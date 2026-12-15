@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "oryvaneo"
 version = "0.1.0"
-description = "ORYVANEO — agence de voyages low cost intelligente (fil rouge Data Engineering)"
+description = "ORYVANEO - agence de voyages low cost intelligente (fil rouge Data Engineering)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }

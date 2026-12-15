@@ -1,4 +1,4 @@
-"""Front démo ORYVANEO — FastAPI + static + API devis (sans auth ni paiement)."""
+"""Front démo ORYVANEO - FastAPI + static + API devis (sans auth ni paiement)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="ORYVANEO",
         description=(
-            "Démo Itinéraire de vacances — transport + activités + jours optimisés. "
+            "Démo Itinéraire de vacances - transport + activités + jours optimisés. "
             "Prototype formation, sans auth ni paiement."
         ),
         version="0.2.0",

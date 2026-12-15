@@ -1,4 +1,4 @@
-# ORYVANEO — Charte graphique (proposition)
+# ORYVANEO - Charte graphique (proposition)
 
 > Statut : **validée** (cible principale : étudiants, jeunes actifs, familles à petit budget).  
 > Usage : site public, deck, maquettes, assets logo.
@@ -6,7 +6,7 @@
 ## Positionnement visuel
 
 Cible = **voyageurs budget** : clair, dynamique, rassurant (pas « discount cheap »).  
-Direction : **océan + soleil** — confiance + évasion + énergie prix. Pas de purple/cream générique.
+Direction : **océan + soleil** - confiance + évasion + énergie prix. Pas de purple/cream générique.
 
 ## Palette (officielle)
 
@@ -66,15 +66,15 @@ Les options 2–3 restent en réserve pour sous-titres ou campagnes.
 
 ## Logo
 
-**Retenu : B — Trajectoire** (validé Baptiste).
+**Retenu : B - Trajectoire** (validé Baptiste).
 
 Fichier principal : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`
 
 | Concept | Statut | Fichier |
 | --- | --- | --- |
-| A — Boussole | Archivé (hors dépôt) | store `media/brand/` |
-| B — Trajectoire | **Officiel** | `docs/brand/oryvaneo-logo-b-trajectoire.jpg` |
-| C — Vague + signal | Archivé (hors dépôt) | store `media/brand/` |
+| A - Boussole | Archivé (hors dépôt) | store `media/brand/` |
+| B - Trajectoire | **Officiel** | `docs/brand/oryvaneo-logo-b-trajectoire.jpg` |
+| C - Vague + signal | Archivé (hors dépôt) | store `media/brand/` |
 
 ### Contraintes logo
 
@@ -93,4 +93,4 @@ Fichier principal : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`
 - [x] Slogan **Voyagez plus loin, dépensez moins.**
 - [x] Palette océan / lagon / soleil (cible budget)
 - [x] Typo Sora / Source Sans 3 / IBM Plex Mono
-- [x] Concept logo **B — Trajectoire**
+- [x] Concept logo **B - Trajectoire**
