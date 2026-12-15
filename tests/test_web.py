@@ -44,6 +44,6 @@ def test_static_assets() -> None:
     assert js.status_code == 200
     assert "destinations" in js.text
 
-    logo = client.get("/static/assets/logo.jpg")
+    logo = client.get("/static/assets/logo.png")
     assert logo.status_code == 200
     assert logo.headers["content-type"].startswith("image/")
