@@ -1,4 +1,4 @@
-"""Front démo ORYVANEO — FastAPI + fichiers statiques (données fictives)."""
+"""Front démo ORYVANEO — FastAPI + static + API devis (sans auth ni paiement)."""
 
 from __future__ import annotations
 
@@ -8,16 +8,22 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from oryvaneo.api.routes_packages import router as packages_router
+
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 def create_app() -> FastAPI:
     app = FastAPI(
         title="ORYVANEO",
-        description="Front démo budget-first — prototype formation, sans auth ni paiement.",
-        version="0.1.0",
+        description=(
+            "Démo Itinéraire de vacances — transport + activités + jours optimisés. "
+            "Prototype formation, sans auth ni paiement."
+        ),
+        version="0.2.0",
     )
 
+    app.include_router(packages_router)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
     @app.get("/")

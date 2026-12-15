@@ -12,12 +12,12 @@
       <img src="/static/assets/logo.png" alt="ORYVANEO" />
       <span>ORYVANEO</span>
     </a>
-    <nav><a id="nav-results" href="/results">Itinéraire</a></nav>
+    <nav><a id="nav-results" href="/results">Devis</a></nav>
   </header>
 
   <div class="detail-hero-band">
     <p class="crumb">
-      <a id="crumb-results" href="/results">Itinéraire</a>
+      <a id="crumb-results" href="/results">Devis</a>
       › <span id="crumb-day">—</span>
     </p>
     <h1 id="title">—</h1>
@@ -34,70 +34,90 @@
     </div>
     <aside class="budget-recap">
       <h2>Récap du jour</h2>
-      <div class="line"><span>Lieux</span><span class="mono" id="p-pois">—</span></div>
+      <div class="line"><span>Activités</span><span class="mono" id="p-pois">—</span></div>
+      <div class="line"><span>Coût activités</span><span class="mono" id="p-act-cost">—</span></div>
       <div class="line"><span>Marche estimée</span><span class="mono" id="p-walk">—</span></div>
       <div class="line total"><span>Temps sur place</span><span class="mono" id="p-time">—</span></div>
       <a class="btn btn-lagon" id="btn-back" href="/results" style="width:100%;margin-top:1.25rem">
-        Retour itinéraire
+        Retour devis
       </a>
-      <p class="note">Prototype formation — aucune réservation ni paiement réel.</p>
+      <p class="note">Prototype — aucune réservation ni paiement réel. Transport au niveau séjour.</p>
     </aside>
   </div>
 
   <div class="blocks" id="poi-blocks"></div>
 
   <footer class="site-footer">
-    <strong>ORYVANEO</strong> — Itinéraire jour par jour.
+    <strong>ORYVANEO</strong> — transport + activités + ordre optimisé
   </footer>
 
   <script src="/static/js/data.js"></script>
   <script>
-    (function () {
+    (async function () {
       const q = ORYVANEO.parseQuery();
-      const dayNum = new URLSearchParams(location.search).get("day") || "1";
-      const d = ORYVANEO.dayById(q.city, dayNum);
-      const cityLabel = ORYVANEO.cityLabels[q.city] || q.city;
+      const dayNum = Number(new URLSearchParams(location.search).get("day") || "1");
       const qs =
-        "city=" + q.city + "&days=" + q.days + "&interest=" + q.interest;
+        "city=" +
+        q.city +
+        "&days=" +
+        q.days +
+        "&interest=" +
+        q.interest +
+        "&from=" +
+        q.from;
       const resultsHref = "/results?" + qs;
-      const minutes = d.pois.reduce(function (n, p) {
-        return n + p.minutes;
-      }, 0);
-
       document.getElementById("nav-results").href = resultsHref;
       document.getElementById("crumb-results").href = resultsHref;
       document.getElementById("btn-back").href = resultsHref;
-      document.getElementById("crumb-day").textContent =
-        "Jour " + d.day + " · " + cityLabel;
-      document.getElementById("title").textContent = d.title;
-      document.getElementById("score-badge").textContent = "Jour " + d.day;
-      document.getElementById("subtitle").textContent =
-        d.pois.length +
-        " lieux · ~" +
-        String(d.walkKm).replace(".", ",") +
-        " km · ordre optimisé";
-      document.getElementById("visual-caption").textContent =
-        cityLabel + " · Jour " + d.day;
-      document.getElementById("p-pois").textContent = String(d.pois.length);
-      document.getElementById("p-walk").textContent =
-        "~" + String(d.walkKm).replace(".", ",") + " km";
-      document.getElementById("p-time").textContent = minutes + " min";
-      document.getElementById("poi-blocks").innerHTML = d.pois
-        .map(function (p, i) {
-          return (
-            '<div class="block"><h3>' +
-            (i + 1) +
-            ". " +
-            p.name +
-            "</h3><p>" +
-            p.tip +
-            " · ~" +
-            p.minutes +
-            " min</p></div>"
-          );
-        })
-        .join("");
-      document.title = "ORYVANEO — Jour " + d.day + " · " + cityLabel;
+
+      try {
+        const quote = await ORYVANEO.fetchQuote(q);
+        const d =
+          quote.day_plans.find(function (x) {
+            return x.day === dayNum;
+          }) || quote.day_plans[0];
+
+        document.getElementById("crumb-day").textContent =
+          "Jour " + d.day + " · " + quote.city_label;
+        document.getElementById("title").textContent = d.title;
+        document.getElementById("score-badge").textContent = "Jour " + d.day;
+        document.getElementById("subtitle").textContent =
+          d.activities.length +
+          " activités · " +
+          ORYVANEO.eur(d.activities_total_eur) +
+          " · ordre optimisé";
+        document.getElementById("visual-caption").textContent =
+          quote.city_label + " · Jour " + d.day;
+        document.getElementById("p-pois").textContent = String(d.activities.length);
+        document.getElementById("p-act-cost").textContent = ORYVANEO.eur(d.activities_total_eur);
+        document.getElementById("p-walk").textContent =
+          "~" + String(d.walk_km).replace(".", ",") + " km";
+        document.getElementById("p-time").textContent = d.visit_minutes + " min";
+        document.getElementById("poi-blocks").innerHTML = d.activities
+          .map(function (a, i) {
+            const price =
+              a.price_eur > 0 ? ORYVANEO.eur(a.price_eur) : "Gratuit";
+            return (
+              '<div class="block"><h3>' +
+              (i + 1) +
+              ". " +
+              a.name +
+              "</h3><p>" +
+              a.tip +
+              " · ~" +
+              a.minutes +
+              " min · <span class=\"mono\">" +
+              price +
+              "</span> · " +
+              a.kind +
+              "</p></div>"
+            );
+          })
+          .join("");
+        document.title = "ORYVANEO — Jour " + d.day + " · " + quote.city_label;
+      } catch (e) {
+        document.getElementById("title").textContent = "Erreur de chargement";
+      }
     })();
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ORYVANEO — Itinéraire jour par jour</title>
+  <title>ORYVANEO — Itinéraire + devis séjour</title>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
@@ -15,16 +15,24 @@
     <nav>
       <a class="hide-sm" href="#comment">Comment ça marche</a>
       <a class="hide-sm" href="#exemples">Exemples</a>
-      <a href="/results?city=lyon&days=4&interest=culture">Explorer</a>
+      <a href="/results?city=lyon&days=4&interest=culture&from=PAR">Explorer</a>
     </nav>
   </header>
 
   <section class="hero" aria-label="Hero">
     <div class="hero-bg" role="img" aria-label="Côte méditerranéenne au soleil couchant"></div>
     <div class="hero-inner">
-      <h1>Un itinéraire clair, <span class="accent">jour par jour.</span></h1>
-      <p class="lede">Ville, durée, envies — on regroupe les lieux et on coupe les zigzags.</p>
-      <form class="budget-band" action="/results" method="get" id="itinerary-form">
+      <h1>Itinéraire clair, <span class="accent">devis transparent.</span></h1>
+      <p class="lede">Transport + activités + jours optimisés — comme une agence, sans boîte noire.</p>
+      <form class="budget-band itinerary-band" action="/results" method="get" id="itinerary-form">
+        <label>Départ
+          <select name="from" id="from">
+            <option value="PAR" selected>Paris</option>
+            <option value="LYS">Lyon</option>
+            <option value="NCE">Nice</option>
+            <option value="TLS">Toulouse</option>
+          </select>
+        </label>
         <label>Ville
           <select name="city" id="city">
             <option value="lyon" selected>Lyon</option>
@@ -49,54 +57,54 @@
             <option value="mix">Un peu de tout</option>
           </select>
         </label>
-        <button class="btn btn-soleil" type="submit">Créer mon itinéraire →</button>
+        <button class="btn btn-soleil" type="submit">Composer mon séjour →</button>
       </form>
     </div>
   </section>
 
   <section class="section" id="comment">
     <h2>Comment ça marche</h2>
-    <p class="support">Trois étapes. Prototype formation — aucune réservation.</p>
+    <p class="support">Logique agence + optimisation data. Prototype — aucune réservation.</p>
     <div class="steps">
       <div>
         <div class="step-num">01</div>
-        <h3>Posez le cadre</h3>
-        <p>Ville, nombre de jours, centres d’intérêt.</p>
+        <h3>Cadre du séjour</h3>
+        <p>Départ, ville, durée, centres d’intérêt.</p>
       </div>
       <div>
         <div class="step-num">02</div>
-        <h3>On regroupe les lieux</h3>
-        <p>Des journées cohérentes, proches les unes des autres.</p>
+        <h3>Transport + activités</h3>
+        <p>Coûts affichés à part — transparent comme un devis agence.</p>
       </div>
       <div>
         <div class="step-num">03</div>
-        <h3>Vous suivez l’ordre</h3>
-        <p>Trajet minimisé, visible jour par jour sur la carte.</p>
+        <h3>Jours optimisés</h3>
+        <p>Clustering + ordre de visite, avec km évités mesurables.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="exemples">
-    <h2>Exemples d’itinéraires</h2>
-    <p class="support">Données fictives — aperçu du parcours résultats.</p>
+    <h2>Exemples de séjours</h2>
+    <p class="support">Données fictives — transport AR depuis Paris inclus dans le devis.</p>
     <div class="examples">
-      <a class="example" href="/results?city=lyon&days=4&interest=culture">
+      <a class="example" href="/results?city=lyon&days=4&interest=culture&from=PAR">
         <div class="dest">Lyon · 4 jours</div>
-        <div class="prix">Culture · ~12 lieux</div>
+        <div class="prix">Train + activités · devis démo</div>
       </a>
-      <a class="example" href="/results?city=nantes&days=3&interest=mix">
+      <a class="example" href="/results?city=nantes&days=3&interest=mix&from=PAR">
         <div class="dest">Nantes · 3 jours</div>
-        <div class="prix">Mix · ~9 lieux</div>
+        <div class="prix">Train + activités · devis démo</div>
       </a>
-      <a class="example" href="/results?city=bordeaux&days=5&interest=gastro">
+      <a class="example" href="/results?city=bordeaux&days=5&interest=gastro&from=PAR">
         <div class="dest">Bordeaux · 5 jours</div>
-        <div class="prix">Gastro · ~15 lieux</div>
+        <div class="prix">Train + dégustations · devis démo</div>
       </a>
     </div>
   </section>
 
   <footer class="site-footer">
-    <strong>ORYVANEO</strong> — Itinéraires intelligents · formation Data Engineering<br />
+    <strong>ORYVANEO</strong> — Agence data : transport, activités, itinéraire<br />
     Données fictives · pas de compte ni paiement
   </footer>
 </body>

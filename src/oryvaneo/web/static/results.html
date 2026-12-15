@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ORYVANEO — Itinéraire</title>
+  <title>ORYVANEO — Devis séjour</title>
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
@@ -12,29 +12,50 @@
       <img src="/static/assets/logo.png" alt="ORYVANEO" />
       <span>ORYVANEO</span>
     </a>
-    <nav>
-      <a href="/">Modifier ma recherche</a>
-    </nav>
+    <nav><a href="/">Modifier ma recherche</a></nav>
   </header>
 
-  <div class="context-bar" id="context-bar">
+  <div class="context-bar">
     <span class="pill pill-soleil" id="ctx-city">—</span>
     <span id="ctx-meta">—</span>
-    <span class="pill">Ordre optimisé</span>
+    <span class="pill">Devis agence + optimisation</span>
     <a id="ctx-edit" href="/" style="margin-left:auto;color:var(--ocean);font-weight:600">Modifier</a>
   </div>
+
+  <section class="cost-panel" id="cost-panel" hidden>
+    <h2>Récap devis (fictif)</h2>
+    <div class="cost-grid">
+      <div>
+        <div class="label">Transport AR</div>
+        <div class="value" id="cost-transport">—</div>
+      </div>
+      <div>
+        <div class="label">Activités</div>
+        <div class="value" id="cost-activities">—</div>
+      </div>
+      <div>
+        <div class="label">Total séjour</div>
+        <div class="value accent" id="cost-total">—</div>
+      </div>
+      <div>
+        <div class="label">Km évités (USP)</div>
+        <div class="value" id="cost-saved">—</div>
+      </div>
+    </div>
+    <p class="usp-row" id="cost-transport-label">—</p>
+  </section>
 
   <div class="results-layout itinerary-layout">
     <aside class="filters map-panel" aria-label="Carte illustrative">
       <h3>Carte</h3>
-      <div class="map-placeholder" role="img" aria-label="Carte démo — points du séjour">
+      <div class="map-placeholder" role="img" aria-label="Carte démo">
         <p>Carte démo</p>
-        <p class="map-note">Jours colorés · ordre numéroté</p>
+        <p class="map-note">Jours colorés · ordre optimisé</p>
       </div>
-      <p class="map-foot">Prototype — géométrie fictive (Leaflet / Neo4j plus tard).</p>
+      <p class="map-foot">Source POI : DATAtourisme (cible) · pas de réservation.</p>
     </aside>
     <div class="results-list" id="results-list">
-      <p style="padding:1rem;color:rgba(11,28,36,.65)">Chargement…</p>
+      <p style="padding:1rem;color:rgba(11,28,36,.65)">Chargement du devis…</p>
     </div>
   </div>
 
@@ -44,85 +65,97 @@
 
   <script src="/static/js/data.js"></script>
   <script>
-    (function () {
+    (async function () {
       const q = ORYVANEO.parseQuery();
-      const cityLabel = ORYVANEO.cityLabels[q.city] || q.city;
       const interestLabel = ORYVANEO.interestLabels[q.interest] || q.interest;
-      const days = ORYVANEO.getItinerary(q.city, q.days);
+      const fromLabel = ORYVANEO.fromLabels[q.from] || q.from;
 
-      document.getElementById("ctx-city").textContent = cityLabel;
-      document.getElementById("ctx-meta").textContent =
-        q.days + " jours · " + interestLabel;
       document.getElementById("ctx-edit").href =
-        "/?city=" + q.city + "&days=" + q.days + "&interest=" + q.interest;
+        "/?city=" + q.city + "&days=" + q.days + "&interest=" + q.interest + "&from=" + q.from;
 
       const root = document.getElementById("results-list");
-      if (!days.length) {
-        root.innerHTML = '<p style="padding:1rem">Aucun jour. <a href="/">Relancer</a>.</p>';
-        return;
+      try {
+        const quote = await ORYVANEO.fetchQuote(q);
+        document.getElementById("ctx-city").textContent = quote.city_label;
+        document.getElementById("ctx-meta").textContent =
+          quote.days + " jours · " + interestLabel + " · depuis " + fromLabel;
+
+        document.getElementById("cost-panel").hidden = false;
+        document.getElementById("cost-transport").textContent = ORYVANEO.eur(
+          quote.costs.transport_eur,
+        );
+        document.getElementById("cost-activities").textContent = ORYVANEO.eur(
+          quote.costs.activities_eur,
+        );
+        document.getElementById("cost-total").textContent = ORYVANEO.eur(quote.costs.total_eur);
+        document.getElementById("cost-saved").textContent =
+          "≈ " + String(quote.optimization.walk_km_saved_vs_naive).replace(".", ",") + " km";
+        document.getElementById("cost-transport-label").textContent =
+          quote.transport.label +
+          " · " +
+          quote.transport.mode +
+          " · ~" +
+          quote.transport.duration_hours +
+          " h · source tarifs démo";
+
+        const days = quote.day_plans;
+        const toolbar =
+          '<div class="results-toolbar"><span class="count">' +
+          days.length +
+          " jour" +
+          (days.length > 1 ? "s" : "") +
+          " · " +
+          days.reduce(function (n, d) {
+            return n + d.activities.length;
+          }, 0) +
+          " activités · marche ~" +
+          String(quote.optimization.walk_km_total).replace(".", ",") +
+          ' km</span><span class="sort">Clustering + trajet</span></div>';
+
+        root.innerHTML =
+          toolbar +
+          days
+            .map(function (d) {
+              const href =
+                "/detail?city=" +
+                q.city +
+                "&day=" +
+                d.day +
+                "&days=" +
+                q.days +
+                "&interest=" +
+                q.interest +
+                "&from=" +
+                q.from;
+              const names = d.activities
+                .map(function (a, i) {
+                  return i + 1 + ". " + a.name;
+                })
+                .join(" · ");
+              return (
+                '<a class="result-row" href="' +
+                href +
+                '">' +
+                '<span class="result-index">J' +
+                d.day +
+                "</span>" +
+                '<div class="result-meta"><h3>' +
+                d.title +
+                "</h3><p>" +
+                names +
+                "</p></div>" +
+                '<div class="result-price"><div class="total">' +
+                ORYVANEO.eur(d.activities_total_eur) +
+                '</div><div class="rest">activités · ~' +
+                String(d.walk_km).replace(".", ",") +
+                " km</div></div></a>"
+              );
+            })
+            .join("");
+      } catch (e) {
+        root.innerHTML =
+          '<p style="padding:1rem">Impossible de charger le devis. <a href="/">Réessayer</a>.</p>';
       }
-
-      const totalPois = days.reduce(function (n, d) {
-        return n + d.pois.length;
-      }, 0);
-      const totalKm = days.reduce(function (n, d) {
-        return n + d.walkKm;
-      }, 0);
-
-      /* USP démo : écart vs ordre « liste brute » (fictif pédagogique) */
-      const savedKm = Math.max(0.8, totalKm * 0.22);
-
-      const toolbar =
-        '<div class="results-toolbar"><span class="count">' +
-        days.length +
-        " jour" +
-        (days.length > 1 ? "s" : "") +
-        " · " +
-        totalPois +
-        " lieux · ~" +
-        totalKm.toFixed(1).replace(".", ",") +
-        " km</span><span class=\"sort\">≈ " +
-        savedKm.toFixed(1).replace(".", ",") +
-        " km évités vs liste non optimisée</span></div>";
-
-      root.innerHTML =
-        toolbar +
-        days
-          .map(function (d) {
-            const href =
-              "/detail?city=" +
-              q.city +
-              "&day=" +
-              d.day +
-              "&days=" +
-              q.days +
-              "&interest=" +
-              q.interest;
-            const names = d.pois
-              .map(function (p, i) {
-                return i + 1 + ". " + p.name;
-              })
-              .join(" · ");
-            return (
-              '<a class="result-row" href="' +
-              href +
-              '">' +
-              '<span class="result-index">J' +
-              d.day +
-              "</span>" +
-              '<div class="result-meta"><h3>' +
-              d.title +
-              '</h3><p>' +
-              names +
-              "</p></div>" +
-              '<div class="result-price"><div class="total">' +
-              d.pois.length +
-              ' lieux</div><div class="rest">~' +
-              String(d.walkKm).replace(".", ",") +
-              " km</div></div></a>"
-            );
-          })
-          .join("");
     })();
   </script>
 </body>

@@ -253,6 +253,55 @@ a:hover {
   animation: fade-up 1.1s 0.12s ease both;
 }
 
+.budget-band.itinerary-band {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+
+.cost-panel {
+  background: var(--blanc);
+  border: 1px solid rgba(14, 58, 79, 0.12);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  margin: 0 1.5rem 1rem;
+  max-width: 1200px;
+}
+
+.cost-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.cost-grid .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(11, 28, 36, 0.55);
+}
+
+.cost-grid .value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ocean);
+}
+
+.cost-grid .value.accent {
+  color: var(--lagon);
+}
+
+.usp-row {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(11, 28, 36, 0.7);
+}
+
 .budget-band label {
   display: flex;
   flex-direction: column;
@@ -735,8 +784,17 @@ a:hover {
     padding-top: 1rem;
   }
 
-  .budget-band {
+  .budget-band,
+  .budget-band.itinerary-band {
     grid-template-columns: 1fr;
+  }
+
+  .cost-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cost-panel {
+    margin-inline: 1rem;
   }
 
   .budget-band label {
