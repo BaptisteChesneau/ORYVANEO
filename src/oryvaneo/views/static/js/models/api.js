@@ -1,4 +1,4 @@
-/* Client démo - charge le devis via API (source Python domain/). */
+/* Modèle côté navigateur - accès API devis (MVC). */
 window.ORYVANEO = {
   cityLabels: {
     lyon: "Lyon",

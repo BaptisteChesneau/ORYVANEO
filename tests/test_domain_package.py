@@ -1,6 +1,6 @@
 """Tests du modèle devis agence + optimisation."""
 
-from oryvaneo.domain import build_demo_quote
+from oryvaneo.models import build_demo_quote
 
 
 def test_build_demo_quote_totals() -> None:

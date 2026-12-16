@@ -55,11 +55,13 @@ pytest -q
 
 Pages **Home → Itinéraire (jours) → Détail jour**, sujet Liora *Itinéraire de vacances*, données fictives (pas d’auth, pas de paiement).
 
+Architecture **MVC** : `models/` · `views/` · `controllers/` (voir `docs/architecture-mvc.md`).
+
 ```bash
 # après pip install -e ".[dev]"
-uvicorn oryvaneo.web.app:app --reload --host 127.0.0.1 --port 8000
+uvicorn oryvaneo.app:app --reload --host 127.0.0.1 --port 8000
 # ou :
-python -m oryvaneo.web
+python -m oryvaneo.app
 # ou :
 oryvaneo-web
 ```
@@ -68,9 +70,12 @@ Ouvrir http://127.0.0.1:8000/
 
 | Route | Page |
 | --- | --- |
-| `/` | Accueil (ville + durée + envies) |
-| `/results?city=lyon&days=4&interest=culture` | Itinéraire jour par jour |
-| `/detail?city=lyon&day=1&days=4&interest=culture` | Détail d’une journée |
+| `/` | Accueil (composition séjour) |
+| `/comment-ca-marche` | Comment ça marche |
+| `/exemples` | Exemples de séjours |
+| `/results?...` | Devis / itinéraire |
+| `/detail?...` | Détail d’une journée |
+| `/partials/...` | Fragments header/footer |
 | `/static/…` | CSS, JS, logo, hero |
 | `/health` | Smoke JSON |
 

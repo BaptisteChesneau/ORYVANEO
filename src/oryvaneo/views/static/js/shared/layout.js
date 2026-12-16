@@ -12,7 +12,7 @@
   const page = document.body.getAttribute("data-page") || "";
   const home = document.body.getAttribute("data-home") === "true";
 
-  await inject("#site-header", "/static/partials/header.html", function () {
+  await inject("#site-header", "/partials/header.html", function () {
     const header = document.querySelector('[data-partial="header"]');
     if (!header) return;
     if (home) header.classList.add("is-home");
@@ -32,5 +32,5 @@
     });
   });
 
-  await inject("#site-footer", "/static/partials/footer.html");
+  await inject("#site-footer", "/partials/footer.html");
 })();

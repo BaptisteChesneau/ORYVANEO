@@ -1,5 +1,5 @@
-"""Front démo ORYVANEO (FastAPI + static)."""
+"""Compat front - create_app depuis l'assemblage MVC."""
 
-from oryvaneo.web.app import create_app
+from oryvaneo.app import create_app
 
 __all__ = ["create_app"]

@@ -2,7 +2,7 @@
 
 from fastapi.testclient import TestClient
 
-from oryvaneo.web import create_app
+from oryvaneo.app import create_app
 
 client = TestClient(create_app())
 
@@ -53,13 +53,13 @@ def test_legal_pages() -> None:
 
 
 def test_partials_html() -> None:
-    header = client.get("/static/partials/header.html")
+    header = client.get("/partials/header.html")
     assert header.status_code == 200
     assert "/comment-ca-marche" in header.text
     assert "/exemples" in header.text
     assert 'href="/"' in header.text
 
-    footer = client.get("/static/partials/footer.html")
+    footer = client.get("/partials/footer.html")
     assert footer.status_code == 200
     assert "/mentions-legales" in footer.text
     assert "/rgpd" in footer.text
@@ -76,7 +76,7 @@ def test_results_page() -> None:
     assert "Devis" in response.text or "devis" in response.text
     assert "/static/css/results.css" in response.text
     assert "/static/js/results.js" in response.text
-    assert "/static/js/shared/api.js" in response.text
+    assert "/static/js/models/api.js" in response.text
 
 
 def test_detail_page() -> None:
@@ -123,7 +123,11 @@ def test_static_assets() -> None:
 
     layout = client.get("/static/js/shared/layout.js")
     assert layout.status_code == 200
-    assert "partials/header.html" in layout.text
+    assert "/partials/header.html" in layout.text
+
+    api = client.get("/static/js/models/api.js")
+    assert api.status_code == 200
+    assert "fetchQuote" in api.text
 
     logo = client.get("/static/assets/logo.png")
     assert logo.status_code == 200

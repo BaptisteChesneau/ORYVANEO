@@ -17,7 +17,7 @@ Le front démo versionné vit dans `src/oryvaneo/web/` (FastAPI + static).
 
 ```bash
 pip install -e ".[dev]"
-uvicorn oryvaneo.web.app:app --reload --port 8000
+uvicorn oryvaneo.app:app --reload --port 8000
 ```
 
 → http://127.0.0.1:8000/

@@ -1,1 +1,1 @@
-"""API de recommandations (FastAPI)."""
+"""Compat API - routes dans ``oryvaneo.controllers``."""

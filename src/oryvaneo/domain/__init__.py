@@ -1,6 +1,6 @@
-"""Modèle métier ORYVANEO - paquet séjour type agence + itinéraire optimisé."""
+"""Compat - préférer ``oryvaneo.models`` (MVC)."""
 
-from oryvaneo.domain.package import (
+from oryvaneo.models import (
     Activity,
     DayPlan,
     PackageQuote,

@@ -28,13 +28,13 @@ dev = [
 ]
 
 [project.scripts]
-oryvaneo-web = "oryvaneo.web.app:main"
+oryvaneo-web = "oryvaneo.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"oryvaneo.web" = ["static/**/*"]
+"oryvaneo.views" = ["pages/**/*", "partials/**/*", "static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
