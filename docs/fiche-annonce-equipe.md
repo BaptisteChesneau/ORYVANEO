@@ -161,56 +161,226 @@ ORYVANEO a été choisi parce qu’il force un **pipeline Data Engineering compl
 
 ---
 
-## 5. Ce qui est déjà positionné (bloc par bloc)
+## 5. Blocs de travail et avancement (détail)
 
-### Bloc A - Cadrage et marché
+### 5.1 Tableau de bord global
 
-- Pivot acté vers le sujet **Itinéraire de vacances** (sortie du seul angle budget Amadeus).  
-- Discovery : besoins, Experience Map, KPIs, cartographie des ressources.  
-- Veille technologique et réglementaire.  
-- Benchmark concurrents + USP.  
-- SWOT, MVP, challenger du MVP, roadmap.  
-- Modèle **agence** : transport + activités + jours optimisés.  
-- Positionnement commercial : **prix bas** (sous le marché) + **services** forts.
+Légende : **Fait** · **En cours** · **À faire** · **Hors scope V1**
 
-### Bloc B - Produit et parcours utilisateur
+| Bloc | Intitulé | Avancement estimé | Statut | Commentaire |
+| --- | --- | --- | --- | --- |
+| **A** | Cadrage & marché | **~85 %** | Fait (validation mentor restante) | CDC Partie 1 rédigé, positionnement figé |
+| **B** | Produit & parcours | **~45 %** | En cours | Parcours démo OK ; espace client à construire |
+| **C** | Marque & expérience | **~80 %** | Fait / polish | Charte, logo, front, pages légales |
+| **D** | Technique amorcée | **~35 %** | En cours | API devis + fixtures ; pas encore data réelle |
+| **E** | Chantiers équipe | **~5 %** | À faire | Cœur du recrutement (data, ML, carte, ops, compte) |
+| **F** | Livrables école | **~15 %** | En cours | Docs CDC forts ; rapport / soutenance plus tard |
 
-| Élément | Détail |
-| --- | --- |
-| Problématiques P0 | Clustering des journées + ordre de visite / plus court chemin |
-| Entrées | Ville (CP), dates/horaires départ-retour, centres d’intérêt, ville de départ |
-| Sorties | Devis (transport, activités, total), jours, métriques (km évités) |
-| Parcours cible | Découverte → composition → devis → **espace client** (historique, préférences, reprise) |
-| État démo | Parcours sans compte (preuve produit) |
-| À construire | Espace client (auth, profil, séjours sauvegardés) |
-| Paiement / résa | Hors cœur V1 formation (devis informatif d’abord) |
+**Lecture :** le projet est **très avancé sur le cadrage et la vitrine**, **partiellement avancé sur le produit démo**, et **ouvert sur le pipeline Data Engineering réel** - c’est précisément là que les coéquipiers apportent le plus de valeur.
 
-### Bloc C - Marque et expérience
+```
+Cadrage A  ████████████████░░░░  ~85%
+Marque  C  ████████████████░░░░  ~80%
+Produit B  █████████░░░░░░░░░░░  ~45%
+Tech    D  ███████░░░░░░░░░░░░░  ~35%
+École   F  ███░░░░░░░░░░░░░░░░░  ~15%
+Équipe  E  █░░░░░░░░░░░░░░░░░░░   ~5%
+```
 
-- Identité ORYVANEO, slogans, palette, logo Trajectoire.  
-- Front démo : Home → devis séjour → détail d’un jour.  
-- Pages transparence : mentions légales, RGPD, politique de cookies.  
-- Footer : Séjour / Transparence / Contact.
+### 5.2 Matrice livrables × maturité
 
-### Bloc D - Technique déjà amorcée
+| Livrable | Maturité | Preuve / emplacement |
+| --- | --- | --- |
+| Pivot sujet Liora | Fait | `docs/pivot-itineraire-liora.md` |
+| Discovery + KPIs | Fait (brouillon) | `docs/cdc/01-discovery.md` |
+| Veille techno / réglementaire | Fait (brouillon) | `docs/cdc/02-veille.md` |
+| Benchmark concurrents + USP | Fait (brouillon) | `docs/cdc/02b-concurrents-marche.md` |
+| SWOT | Fait (brouillon) | `docs/cdc/03-swot.md` |
+| MVP + challenger + roadmap | Fait (brouillon) | `docs/cdc/04` à `06` |
+| Modèle agence (coûts) | Fait (brouillon) | `docs/cdc/07-modele-agence-couts.md` |
+| Validation mentor CDC | À faire | Check-in Liora |
+| Charte + logo | Fait | `docs/brand*` · assets static |
+| Front Home / devis / détail | Fait (démo) | PR #3 · `static/*.html` |
+| Pages légales | Fait | `/mentions-legales`, `/rgpd`, `/cookies` |
+| API devis fixtures | Fait | `GET /api/v1/packages/quote` |
+| Domaine PackageQuote | Fait | `src/oryvaneo/domain/package.py` |
+| Tests + CI | Fait (socle) | Pytest · GitHub Actions |
+| Ingestion DATAtourisme | À faire | - |
+| PostgreSQL + Neo4j réels | À faire | - |
+| Clustering + TSP + MLflow | À faire | - |
+| Carte interactive | À faire (placeholder démo) | panneau « Carte démo » |
+| Espace client / auth | À faire | - |
+| Docker Compose complet | À faire | - |
+| Monitoring Prometheus/Grafana | À faire | - |
+| Rapport 20–30 p. + soutenance | À faire | - |
 
-- Scaffold Python, FastAPI, tests, CI GitHub Actions.  
-- Domaine `PackageQuote` (transport, activités, planning).  
-- API `GET /api/v1/packages/quote`.  
-- Fixtures villes FR : Lyon, Nantes, Bordeaux, Marseille.  
-- Charte CSS et assets logo.
+---
 
-### Bloc E - Ouvert pour l’équipe (cœur du recrutement)
+### Bloc A - Cadrage et marché (~85 %)
 
-| Chantier | Objectif |
-| --- | --- |
-| Ingestion DATAtourisme | Catalogue POI réel, nettoyé, documenté |
-| PostgreSQL + Neo4j | Stockage métier + graphe de proximité / distances |
-| Clustering + TSP + MLflow | Jours cohérents, ordre optimal, expériences tracées |
-| Carte interactive | Visualisation jour par jour (Leaflet / MapLibre) |
-| Espace client | Auth, profil, séjours sauvegardés, reprise du parcours |
-| Industrialisation | Docker Compose, jobs (Airflow/cron), Prometheus/Grafana |
-| Livrables école | Rapport technique 20–30 pages, soutenance, GitHub propre |
+**Objectif du bloc :** comprendre le besoin, cadrer le marché, figer le MVP et le discours.
+
+| Sous-livrable | Statut | Détail |
+| --- | --- | --- |
+| Choix du sujet catalogue | **Fait** | Itinéraire de vacances (Liora) |
+| Pivot hors budget-first Amadeus | **Fait** | Décisions écrites dans le pivot |
+| Discovery (Why/What/Value) | **Fait** | Persona, Experience Map, KPIs |
+| Clientèle low-spend | **Fait** | Étudiants, familles, couples, voyageurs malins |
+| Veille techno & réglementaire | **Fait** | Document CDC 02 |
+| Benchmark concurrents | **Fait** | Wanderlog, TripIt, Maps, OTA… + USP |
+| SWOT | **Fait** | Forces / faiblesses / opportunités / menaces |
+| MVP priorisé | **Fait** | Clustering + plus court chemin = P0 |
+| Challenger du MVP | **Fait** | Risques et alternatives documentés |
+| Roadmap / epics | **Fait** | Jalons J1–J7 |
+| Modèle agence coûts | **Fait** | Transport + activités + jours optimisés |
+| USP prix bas + services | **Fait** | Ancré fiche + CDC |
+| Fiche annonce équipe | **Fait** | MD + PDF figé |
+| Validation mentor | **À faire** | Relire / valider Partie 1 |
+| Entretiens terrain (5–8) | **À faire** | Guide prêt ; passations à mener |
+
+**Reste A :** validation mentor, entretiens utilisateurs pour remplacer les hypothèses.
+
+---
+
+### Bloc B - Produit et parcours utilisateur (~45 %)
+
+**Objectif du bloc :** un parcours crédible de bout en bout, comparable au marché, différencié sur le prix et les services.
+
+#### B1. Cible produit (figée)
+
+| Élément | Décision | Statut |
+| --- | --- | --- |
+| Problématiques P0 | Clustering des journées + ordre de visite | **Fait** |
+| Entrées | Ville (CP), dates/horaires, envies, ville de départ | **Fait** (démo) |
+| Sorties | Devis + jours + km évités | **Fait** (démo fixtures) |
+| Parcours cible | Découverte → composition → devis → espace client | **Partiel** |
+| Paiement / résa réelle | Hors cœur V1 formation | **Hors scope V1** |
+
+#### B2. Parcours utilisateur cible (étapes)
+
+| Étape | Intention | Statut actuel |
+| --- | --- | --- |
+| 1. Arrivée / inspiration | Comprendre la promesse (itinéraire + devis) | **Fait** (hero Home) |
+| 2. Composition du séjour | Saisir départ, destination, dates, envies | **Fait** (formulaire) |
+| 3. Devis transparent | Voir transport, activités, total, km évités | **Fait** (page résultats) |
+| 4. Exploration jour par jour | Détail activités d’une journée | **Fait** (page détail) |
+| 5. Carte interactive | Visualiser l’ordre et les clusters | **Placeholder** |
+| 6. Espace client | Compte, sauvegarde, historique, reprise | **À faire** |
+| 7. Relance / modification | Recalculer avec d’autres critères | **Partiel** (re-soumission form) |
+| 8. Export / partage | PDF / lien (post-MVP possible) | **À faire** |
+
+#### B3. Espace client (spécification d’avancement)
+
+| Fonction | Priorité | Statut |
+| --- | --- | --- |
+| Création de compte / connexion | P0 parcours marché | **À faire** |
+| Profil (préférences, budget indicatif) | P1 | **À faire** |
+| Sauvegarde d’un devis / séjour | P0 | **À faire** |
+| Liste « Mes séjours » | P0 | **À faire** |
+| Reprise d’un séjour sauvegardé | P0 | **À faire** |
+| Préférences d’intérêts mémorisées | P1 | **À faire** |
+| Notifications / alertes prix | P2 | **À faire** (plus tard) |
+
+**Reste B :** espace client complet + carte interactive + raffinement UX mobile.
+
+---
+
+### Bloc C - Marque et expérience (~80 %)
+
+**Objectif du bloc :** une identité professionnelle, crédible pour recruter et pour le jury.
+
+| Sous-livrable | Statut | Détail |
+| --- | --- | --- |
+| Nom ORYVANEO | **Fait** | Marque posée |
+| Slogans | **Fait** | Produit / marque / recrutement |
+| Palette océan-lagon-soleil | **Fait** | Variables CSS |
+| Typographies Sora / Source Sans 3 / IBM Plex Mono | **Fait** | Charte |
+| Logo Trajectoire (fond transparent) | **Fait** | Assets static |
+| Home (hero, formulaire, sections, footer) | **Fait** | Démo live |
+| Résultats devis | **Fait** | Coûts + jours |
+| Détail jour | **Fait** | Récap + activités |
+| Mentions légales / RGPD / cookies | **Fait** | Routes + pages |
+| Footer contact / transparence / séjour | **Fait** | Structure pro |
+| Favicon | **À faire** | 404 console actuel |
+| Contenu légal « avocat-ready » | **Partiel** | Stubs pédagogiques |
+| Coordonnées contact réelles | **À faire** | Placeholders |
+
+**Reste C :** polish (favicon, contacts réels), éventuelle maquette espace client.
+
+---
+
+### Bloc D - Technique déjà amorcée (~35 %)
+
+**Objectif du bloc :** socle exécutable, testé, déployable localement, prêt à brancher la data réelle.
+
+| Sous-livrable | Statut | Détail |
+| --- | --- | --- |
+| Package Python `oryvaneo` | **Fait** | Structure src/ |
+| FastAPI app + static | **Fait** | `oryvaneo.web` |
+| Modèle `PackageQuote` / transport / jours | **Fait** | Pydantic |
+| Calcul devis fixtures | **Fait** | Prix transport + activités |
+| Schedule départ / retour → nb jours | **Fait** | `depart_at` / `return_at` |
+| Codes postaux villes | **Fait** | Meta city / from |
+| API `GET /api/v1/packages/quote` | **Fait** | JSON résumé |
+| Front branché sur l’API | **Fait** | `data.js` |
+| Tests Pytest (web + domain) | **Fait** | Socle vert |
+| Ruff / qualité | **Fait** | CI |
+| GitHub Actions CI | **Fait** | Pipeline |
+| OpenAPI / doc API riche | **Partiel** | FastAPI auto |
+| Auth / sessions | **À faire** | - |
+| Persistence DB | **À faire** | - |
+| Jobs d’ingestion | **À faire** | - |
+
+**Preuves code :** `src/oryvaneo/domain/package.py`, `src/oryvaneo/api/routes_packages.py`, `src/oryvaneo/web/`, `tests/`.
+
+**Reste D :** brancher le socle sur data réelle + compte + carte.
+
+---
+
+### Bloc E - Chantiers ouverts pour l’équipe (~5 %)
+
+**Objectif du bloc :** livrer le cœur Data Engineering du sujet Liora.  
+C’est le **principal espace de contribution** des nouveaux membres.
+
+| Chantier | Avancement | Livrable attendu | Profil naturel |
+| --- | --- | --- | --- |
+| E1 Ingestion DATAtourisme | **0–5 %** | Scripts + dataset pilote documenté | Data / ETL |
+| E2 PostgreSQL (modèle + migrations) | **0 %** | Schéma UML / Alembic | Data / ETL |
+| E3 Neo4j (POI + distances) | **0 %** | Graphe + requêtes | Graphe & ML |
+| E4 Clustering multi-jours | **0 %** | Algo + métriques cohérence | Graphe & ML |
+| E5 Ordre / TSP dans la journée | **0 %** | Ordre + km économisés réels | Graphe & ML |
+| E6 MLflow tracking | **0 %** | Expériences versionnées | Graphe & ML |
+| E7 API itinéraire réel | **10 %** | Remplacer fixtures progressivement | API & plateforme |
+| E8 Carte Leaflet / MapLibre | **5 %** | Jours colorés, ordre numéroté | Produit & front |
+| E9 Espace client | **0 %** | Auth + mes séjours | API + front |
+| E10 Docker Compose | **0 %** | One-shot local | API & plateforme |
+| E11 Airflow / cron | **0 %** | Rafraîchissement POI | API & plateforme |
+| E12 Prometheus / Grafana | **0 %** | Dashboards fraîcheur / latence | API & plateforme |
+
+**Dépendances utiles :** E1 → E2/E3 → E4/E5 → E7/E8 ; E9 peut avancer en parallèle dès le modèle « séjour sauvegardé » défini ; E10–E12 après les services stables.
+
+---
+
+### Bloc F - Livrables école et gouvernance (~15 %)
+
+| Élément | Statut | Notes |
+| --- | --- | --- |
+| CDC Partie 1 (docs) | **Fait** (brouillon) | À valider mentor |
+| Fiche annonce + PDF | **Fait** | Diffusion groupes |
+| PR front démo | **Ouverte** | Ne pas merger sans demande explicite |
+| Rapport final 20–30 pages | **À faire** | Après implémentation |
+| Slides soutenance | **À faire** | - |
+| Journal de décisions / risques | **Partiel** | Pivot + CDC |
+| Composition équipe définitive | **À faire** | Objectif de cette annonce |
+
+---
+
+### 5.3 Ce que l’équipe gagne à rejoindre maintenant
+
+1. **Ne pas repartir de zéro** : cadrage, marque, démo et API déjà là.  
+2. **Choisir une brique visible** (E1 à E12) avec un livrable clair pour la soutenance.  
+3. **Contribuer là où le % est bas** : data réelle, ML, carte, espace client, ops.  
+4. **Garder le fil conducteur produit** : prix bas + services + parcours client.
 
 ---
 
