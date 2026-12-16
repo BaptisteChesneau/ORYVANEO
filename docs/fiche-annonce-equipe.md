@@ -63,22 +63,28 @@ En une ligne : **même confort de parcours client que le marché, prix gardé ba
 
 ## 3. Client cible
 
-**Persona principal - Léa, 28 ans**  
-City-break 3–5 jours, prépare son séjour avec Maps / Instagram / blogs « top 10 », parfois un compte Wanderlog / OTA.
+**Fil rouge :** des gens qui **veulent partir en vacances sans forcément trop dépenser** - le prix compte autant que le programme.
 
-**Douleurs :**
-- liste de lieux sans ordre cohérent ;
-- trajets en zigzag, journées trop chargées ;
+| Segment | Tranche d’âge (indicatif) | Pourquoi ils nous concernent |
+| --- | --- | --- |
+| **Étudiants / jeunes actifs** | ~18–28 ans | Budget serré, city-breaks, envie de voir beaucoup sans exploser le portefeuille |
+| **Jeunes couples / amis** | ~25–40 ans | Séjours courts, comparent les offres, veulent un devis clair transport + activités |
+| **Familles** | parents ~30–50 ans (+ enfants) | Optimiser le coût du séjour et éviter les journées mal cadencées / trop chères |
+| **Voyageurs malins (tous âges)** | 18–55+ | Cherchent le meilleur rapport **prix / expériences**, pas le luxe |
+
+**Douleurs communes :**
+- outils chers ou freemium opaques ;
 - pas de vision claire du **coût transport + activités** ;
-- outils payants / freemium sans transparence sur l’algo.
+- listes de lieux sans ordre ; trajets en zigzag ; journées trop chargées.
 
 **Attente :**
 - composer un séjour rapidement ;
 - **retrouver ses itinéraires** dans un espace client ;
-- un devis **prix clair** + des services d’optimisation visibles ;
-- pouvoir comparer / modifier avant de réserver ailleurs.
+- un **prix bas / devis lisible** + des services d’optimisation visibles ;
+- pouvoir comparer avant de réserver ailleurs.
 
-**Cible secondaire (après MVP) :** offices de tourisme / agences qui veulent un outil d’aide à la construction d’itinéraires data.
+**Illustration persona (ex.) :** Léa, 24 ans, étudiante / jeune active - city-break 3–5 jours, Maps + Instagram, budget limité.  
+**Cible secondaire (après MVP) :** offices de tourisme / agences (outil d’aide data).
 
 ---
 
@@ -212,3 +218,6 @@ Contact projet (placeholders à remplacer) : `contact@oryvaneo.fr` · GitHub ORY
 | PR #3 | Front démo actuel |
 
 *Fiche rédigée pour la formation des groupes - à affiner (coordonnées réelles, slogan recrutement final) avant diffusion.*
+
+**Diffusion figée :** [`fiche-annonce-equipe.pdf`](fiche-annonce-equipe.pdf).
+
