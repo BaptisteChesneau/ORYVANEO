@@ -21,17 +21,25 @@ def test_home_page() -> None:
     assert "depart_date" in response.text
     assert "69001" in response.text
     assert "S'inscrire" not in response.text
-    assert "contact@oryvaneo.fr" in response.text
-    assert "Mentions légales" in response.text
-    assert "Politique de cookies" in response.text
-    assert "Composer un devis" in response.text
-    assert "Trois étapes pour un séjour cadré" in response.text
-    assert "Aperçus réalistes" in response.text
+    assert 'id="site-header"' in response.text
+    assert 'id="site-footer"' in response.text
+    assert "/static/js/shared/layout.js" in response.text
     assert "/static/css/index.css" in response.text
-    assert "/static/js/index.js" in response.text
-    assert "<script>" not in response.text.replace(
-        '<script src="/static/js/index.js"></script>', ""
-    )
+    assert "/comment-ca-marche" in response.text
+    assert "/exemples" in response.text
+
+
+def test_content_pages() -> None:
+    comment = client.get("/comment-ca-marche")
+    assert comment.status_code == 200
+    assert "Trois étapes pour un séjour cadré" in comment.text
+    assert "/static/css/comment-ca-marche.css" in comment.text
+    assert "/static/js/comment-ca-marche.js" in comment.text
+
+    exemples = client.get("/exemples")
+    assert exemples.status_code == 200
+    assert "Aperçus réalistes" in exemples.text
+    assert "/static/css/exemples.css" in exemples.text
 
 
 def test_legal_pages() -> None:
@@ -41,6 +49,22 @@ def test_legal_pages() -> None:
         assert "ORYVANEO" in response.text
         assert f"/static/css/{name}.css" in response.text
         assert f"/static/js/{name}.js" in response.text
+        assert "/static/js/shared/layout.js" in response.text
+
+
+def test_partials_html() -> None:
+    header = client.get("/static/partials/header.html")
+    assert header.status_code == 200
+    assert "/comment-ca-marche" in header.text
+    assert "/exemples" in header.text
+    assert 'href="/"' in header.text
+
+    footer = client.get("/static/partials/footer.html")
+    assert footer.status_code == 200
+    assert "/mentions-legales" in footer.text
+    assert "/rgpd" in footer.text
+    assert "/cookies" in footer.text
+    assert 'href="/"' in footer.text
 
 
 def test_results_page() -> None:
@@ -93,17 +117,13 @@ def test_static_assets() -> None:
     assert brand.status_code == 200
     assert "--ocean" in brand.text
 
-    shared = client.get("/static/css/shared.css")
-    assert shared.status_code == 200
-    assert "footer-grid" in shared.text or ".site-footer" in shared.text
-
     fonts = client.get("/static/libs/fonts.css")
     assert fonts.status_code == 200
     assert "fonts.googleapis.com" in fonts.text
 
-    api = client.get("/static/js/shared/api.js")
-    assert api.status_code == 200
-    assert "fetchQuote" in api.text
+    layout = client.get("/static/js/shared/layout.js")
+    assert layout.status_code == 200
+    assert "partials/header.html" in layout.text
 
     logo = client.get("/static/assets/logo.png")
     assert logo.status_code == 200

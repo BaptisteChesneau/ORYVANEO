@@ -9,18 +9,8 @@
   <link rel="stylesheet" href="/static/css/shared.css" />
   <link rel="stylesheet" href="/static/css/index.css" />
 </head>
-<body>
-  <header class="site-header is-home">
-    <a class="brand" href="/">
-      <img src="/static/assets/logo.png" alt="ORYVANEO" />
-      <span>ORYVANEO</span>
-    </a>
-    <nav>
-      <a class="hide-sm" href="#comment">Comment ça marche</a>
-      <a class="hide-sm" href="#exemples">Exemples</a>
-      <a id="nav-explore" href="/results">Explorer</a>
-    </nav>
-  </header>
+<body data-page="index" data-home="true">
+  <div id="site-header"></div>
 
   <section class="hero" aria-label="Hero">
     <div class="hero-bg" role="img" aria-label="Côte méditerranéenne au soleil couchant"></div>
@@ -75,92 +65,21 @@
     </div>
   </section>
 
-  <section class="section" id="comment">
-    <h2>Comment ça marche</h2>
-    <p class="support">Trois étapes pour un séjour cadré - devis informatif, sans réservation.</p>
-    <div class="steps">
-      <div>
-        <div class="step-num">01</div>
-        <h3>Posez le cadre</h3>
-        <p>Départ, destination (CP), dates et horaires.</p>
-      </div>
-      <div>
-        <div class="step-num">02</div>
-        <h3>Transport + activités</h3>
-        <p>Coûts affichés séparément, comme un devis d’agence.</p>
-      </div>
-      <div>
-        <div class="step-num">03</div>
-        <h3>Jours optimisés</h3>
-        <p>Lieux regroupés, trajets réduits, km évités visibles.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="exemples">
-    <h2>Exemples de séjours</h2>
-    <p class="support">Aperçus réalistes : transport aller-retour et activités estimées.</p>
-    <div class="examples" id="examples">
-      <a class="example" data-city="lyon" data-days="4" data-interest="culture" href="#">
-        <div class="dest">Lyon (69001) · 4 jours</div>
-        <div class="prix">Train + musées · devis démo</div>
+  <section class="section home-teasers">
+    <div class="teaser-grid">
+      <a class="teaser" href="/comment-ca-marche">
+        <h2>Comment ça marche</h2>
+        <p>Trois étapes pour un séjour cadré - devis informatif, sans réservation.</p>
       </a>
-      <a class="example" data-city="nantes" data-days="3" data-interest="mix" href="#">
-        <div class="dest">Nantes (44000) · 3 jours</div>
-        <div class="prix">Train + machines · devis démo</div>
-      </a>
-      <a class="example" data-city="bordeaux" data-days="5" data-interest="gastro" href="#">
-        <div class="dest">Bordeaux (33000) · 5 jours</div>
-        <div class="prix">Train + dégustations · devis démo</div>
+      <a class="teaser" href="/exemples">
+        <h2>Exemples de séjours</h2>
+        <p>Aperçus réalistes : transport aller-retour et activités estimées.</p>
       </a>
     </div>
   </section>
 
-  <footer class="site-footer site-footer-rich">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img src="/static/assets/logo.png" alt="ORYVANEO" class="footer-logo" />
-        <p>Voyagez plus loin, dépensez moins - avec un itinéraire qui tient la route.</p>
-      </div>
-      <div>
-        <h3>Séjour</h3>
-        <ul>
-          <li><a href="#comment">Comment ça marche</a></li>
-          <li><a href="#exemples">Destinations</a></li>
-          <li><a href="#itinerary-form">Composer un devis</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Transparence</h3>
-        <ul>
-          <li><a href="/mentions-legales">Mentions légales</a></li>
-          <li><a href="/rgpd">RGPD</a></li>
-          <li><a href="/cookies">Politique de cookies</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul class="footer-contact">
-          <li>
-            <a href="mailto:contact@oryvaneo.fr">contact@oryvaneo.fr</a>
-          </li>
-          <li>
-            <a href="tel:+33186952030">01 86 95 20 30</a>
-          </li>
-          <li class="footer-socials">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ORYVANEO - prototype formation</span>
-      <span>Sources cibles : DATAtourisme · tarifs transport démo</span>
-    </div>
-  </footer>
-
+  <div id="site-footer"></div>
+  <script src="/static/js/shared/layout.js"></script>
   <script src="/static/js/index.js"></script>
 </body>
 </html>

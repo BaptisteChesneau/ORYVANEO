@@ -9,14 +9,8 @@
   <link rel="stylesheet" href="/static/css/shared.css" />
   <link rel="stylesheet" href="/static/css/detail.css" />
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img src="/static/assets/logo.png" alt="ORYVANEO" />
-      <span>ORYVANEO</span>
-    </a>
-    <nav><a id="nav-results" href="/results">Devis</a></nav>
-  </header>
+<body data-page="detail">
+  <div id="site-header"></div>
 
   <div class="detail-hero-band">
     <p class="crumb">
@@ -50,10 +44,9 @@
 
   <div class="blocks" id="poi-blocks"></div>
 
-  <footer class="site-footer">
-    <strong>ORYVANEO</strong> - transport + activités + ordre optimisé
-  </footer>
+  <div id="site-footer"></div>
 
+  <script src="/static/js/shared/layout.js"></script>
   <script src="/static/js/shared/api.js"></script>
   <script src="/static/js/detail.js"></script>
 </body>

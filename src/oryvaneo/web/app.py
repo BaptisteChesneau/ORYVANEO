@@ -12,6 +12,17 @@ from oryvaneo.api.routes_packages import router as packages_router
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
+_PAGE_ROUTES = {
+    "/": "index.html",
+    "/results": "results.html",
+    "/detail": "detail.html",
+    "/comment-ca-marche": "comment-ca-marche.html",
+    "/exemples": "exemples.html",
+    "/mentions-legales": "mentions-legales.html",
+    "/rgpd": "rgpd.html",
+    "/cookies": "cookies.html",
+}
+
 
 def create_app() -> FastAPI:
     app = FastAPI(
@@ -26,35 +37,27 @@ def create_app() -> FastAPI:
     app.include_router(packages_router)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-    @app.get("/")
-    def home() -> FileResponse:
-        return FileResponse(STATIC_DIR / "index.html")
-
-    @app.get("/results")
-    def results() -> FileResponse:
-        return FileResponse(STATIC_DIR / "results.html")
-
-    @app.get("/detail")
-    def detail() -> FileResponse:
-        return FileResponse(STATIC_DIR / "detail.html")
-
-    @app.get("/mentions-legales")
-    def mentions_legales() -> FileResponse:
-        return FileResponse(STATIC_DIR / "mentions-legales.html")
-
-    @app.get("/rgpd")
-    def rgpd() -> FileResponse:
-        return FileResponse(STATIC_DIR / "rgpd.html")
-
-    @app.get("/cookies")
-    def cookies() -> FileResponse:
-        return FileResponse(STATIC_DIR / "cookies.html")
+    for route, filename in _PAGE_ROUTES.items():
+        app.add_api_route(
+            route,
+            _make_page_handler(filename),
+            methods=["GET"],
+            include_in_schema=False,
+        )
 
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok", "service": "oryvaneo-web"}
 
     return app
+
+
+def _make_page_handler(filename: str):
+    def handler() -> FileResponse:
+        return FileResponse(STATIC_DIR / filename)
+
+    handler.__name__ = f"page_{filename.replace('.', '_').replace('-', '_')}"
+    return handler
 
 
 app = create_app()

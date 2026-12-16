@@ -9,14 +9,8 @@
   <link rel="stylesheet" href="/static/css/shared.css" />
   <link rel="stylesheet" href="/static/css/results.css" />
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="/">
-      <img src="/static/assets/logo.png" alt="ORYVANEO" />
-      <span>ORYVANEO</span>
-    </a>
-    <nav><a href="/">Modifier ma recherche</a></nav>
-  </header>
+<body data-page="results">
+  <div id="site-header"></div>
 
   <div class="context-bar">
     <span class="pill pill-soleil" id="ctx-city">-</span>
@@ -62,13 +56,9 @@
     </div>
   </div>
 
-  <footer class="site-footer site-footer-rich">
-    <div class="footer-bottom">
-      <span>© ORYVANEO - prototype formation</span>
-      <span>Devis informatif · pas de compte ni paiement</span>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
 
+  <script src="/static/js/shared/layout.js"></script>
   <script src="/static/js/shared/api.js"></script>
   <script src="/static/js/results.js"></script>
 </body>

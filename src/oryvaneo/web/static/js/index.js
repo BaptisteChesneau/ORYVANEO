@@ -7,8 +7,11 @@
   depart.setDate(depart.getDate() + 14);
   const ret = new Date(depart);
   ret.setDate(ret.getDate() + 3);
-  document.getElementById("depart_date").value = isoDate(depart);
-  document.getElementById("return_date").value = isoDate(ret);
+  const departDate = document.getElementById("depart_date");
+  const returnDate = document.getElementById("return_date");
+  if (!departDate || !returnDate) return;
+  departDate.value = isoDate(depart);
+  returnDate.value = isoDate(ret);
 
   function syncHidden() {
     const dd = document.getElementById("depart_date").value;
@@ -19,35 +22,20 @@
     document.getElementById("return_at").value = rd + "T" + rt;
   }
 
-  document.getElementById("itinerary-form").addEventListener("submit", function () {
-    syncHidden();
-  });
-
-  document.querySelectorAll("#examples .example").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      e.preventDefault();
-      const days = Number(el.getAttribute("data-days") || "4");
-      const d0 = new Date();
-      d0.setDate(d0.getDate() + 14);
-      const d1 = new Date(d0);
-      d1.setDate(d1.getDate() + days - 1);
-      const qs =
-        "from=PAR&city=" +
-        el.getAttribute("data-city") +
-        "&interest=" +
-        el.getAttribute("data-interest") +
-        "&depart_at=" +
-        encodeURIComponent(isoDate(d0) + "T08:30") +
-        "&return_at=" +
-        encodeURIComponent(isoDate(d1) + "T18:30");
-      location.href = "/results?" + qs;
-    });
-  });
-
+  document.getElementById("itinerary-form").addEventListener("submit", syncHidden);
   syncHidden();
-  document.getElementById("nav-explore").href =
-    "/results?from=PAR&city=lyon&interest=culture&depart_at=" +
-    encodeURIComponent(document.getElementById("depart_at").value) +
-    "&return_at=" +
-    encodeURIComponent(document.getElementById("return_at").value);
+
+  function syncExplore() {
+    const explore = document.getElementById("nav-explore");
+    if (!explore) return;
+    explore.href =
+      "/results?from=PAR&city=lyon&interest=culture&depart_at=" +
+      encodeURIComponent(document.getElementById("depart_at").value) +
+      "&return_at=" +
+      encodeURIComponent(document.getElementById("return_at").value);
+  }
+  syncExplore();
+  // header injecte en async : retenter
+  setTimeout(syncExplore, 50);
+  setTimeout(syncExplore, 200);
 })();
