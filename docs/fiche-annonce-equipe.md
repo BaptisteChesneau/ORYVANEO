@@ -172,7 +172,7 @@ Légende : **Fait** · **En cours** · **À faire** · **Hors scope V1**
 | **A** | Cadrage & marché | **~85 %** | Fait (validation mentor restante) | CDC Partie 1 rédigé, positionnement figé |
 | **B** | Produit & parcours | **~45 %** | En cours | Parcours démo OK ; espace client à construire |
 | **C** | Marque & expérience | **~80 %** | Fait / polish | Charte, logo, front, pages légales |
-| **D** | Technique amorcée | **~35 %** | En cours | API devis + fixtures ; pas encore data réelle |
+| **D** | Technique amorcée | **~45 %** | En cours | MVC en place ; API devis + front structuré ; data réelle à brancher |
 | **E** | Chantiers équipe | **~5 %** | À faire | Cœur du recrutement (data, ML, carte, ops, compte) |
 | **F** | Livrables école | **~15 %** | En cours | Docs CDC forts ; rapport / soutenance plus tard |
 
@@ -182,7 +182,7 @@ Légende : **Fait** · **En cours** · **À faire** · **Hors scope V1**
 Cadrage A  ████████████████░░░░  ~85%
 Marque  C  ████████████████░░░░  ~80%
 Produit B  █████████░░░░░░░░░░░  ~45%
-Tech    D  ███████░░░░░░░░░░░░░  ~35%
+Tech    D  █████████░░░░░░░░░░░  ~45%
 École   F  ███░░░░░░░░░░░░░░░░░  ~15%
 Équipe  E  █░░░░░░░░░░░░░░░░░░░   ~5%
 ```
@@ -200,10 +200,14 @@ Tech    D  ███████░░░░░░░░░░░░░  ~35%
 | Modèle agence (coûts) | Fait (brouillon) | `docs/cdc/07-modele-agence-couts.md` |
 | Validation mentor CDC | À faire | Check-in Liora |
 | Charte + logo | Fait | `docs/brand*` · assets static |
-| Front Home / devis / détail | Fait (démo) | PR #3 · `static/*.html` |
+| Front Home / devis / détail | Fait (démo) | PR #3 · `views/pages/*.html` |
+| Pages Comment / Exemples | Fait | `/comment-ca-marche`, `/exemples` |
+| Header / footer HTML | Fait | `views/partials/` + `layout.js` |
+| Structure 1 page = 1 CSS + 1 JS | Fait | `views/static/css|js` |
+| Architecture MVC | Fait | `models/` · `views/` · `controllers/` |
 | Pages légales | Fait | `/mentions-legales`, `/rgpd`, `/cookies` |
 | API devis fixtures | Fait | `GET /api/v1/packages/quote` |
-| Domaine PackageQuote | Fait | `src/oryvaneo/domain/package.py` |
+| Modèle PackageQuote | Fait | `src/oryvaneo/models/package.py` |
 | Tests + CI | Fait (socle) | Pytest · GitHub Actions |
 | Ingestion DATAtourisme | À faire | - |
 | PostgreSQL + Neo4j réels | À faire | - |
@@ -225,7 +229,7 @@ Tech    D  ███████░░░░░░░░░░░░░  ~35%
 | Choix du sujet catalogue | **Fait** | Itinéraire de vacances (Liora) |
 | Pivot hors budget-first Amadeus | **Fait** | Décisions écrites dans le pivot |
 | Discovery (Why/What/Value) | **Fait** | Persona, Experience Map, KPIs |
-| Clientèle low-spend | **Fait** | Étudiants, familles, couples, voyageurs malins |
+| Clientèle low-spend | **Fait** | Continuum **Étudiants → familles** (+ couples, voyageurs malins) |
 | Veille techno & réglementaire | **Fait** | Document CDC 02 |
 | Benchmark concurrents | **Fait** | Wanderlog, TripIt, Maps, OTA… + USP |
 | SWOT | **Fait** | Forces / faiblesses / opportunités / menaces |
@@ -296,44 +300,44 @@ Tech    D  ███████░░░░░░░░░░░░░  ~35%
 | Palette océan-lagon-soleil | **Fait** | Variables CSS |
 | Typographies Sora / Source Sans 3 / IBM Plex Mono | **Fait** | Charte |
 | Logo Trajectoire (fond transparent) | **Fait** | Assets static |
-| Home (hero, formulaire, sections, footer) | **Fait** | Démo live |
+| Home (hero, formulaire) | **Fait** | Démo live |
+| Pages Comment / Exemples | **Fait** | HTML dédiées |
 | Résultats devis | **Fait** | Coûts + jours |
 | Détail jour | **Fait** | Récap + activités |
+| Header / footer HTML partagés | **Fait** | `views/partials/` |
 | Mentions légales / RGPD / cookies | **Fait** | Routes + pages |
 | Footer contact / transparence / séjour | **Fait** | Structure pro |
 | Favicon | **À faire** | 404 console actuel |
 | Contenu légal « avocat-ready » | **Partiel** | Stubs pédagogiques |
 | Coordonnées contact réelles | **À faire** | Placeholders |
 
-**Reste C :** polish (favicon, contacts réels), éventuelle maquette espace client.
+**Reste C :** polish (favicon, contacts réels), maquette espace client.
 
 ---
 
-### Bloc D - Technique déjà amorcée (~35 %)
+### Bloc D - Technique déjà amorcée (~45 %)
 
 **Objectif du bloc :** socle exécutable, testé, déployable localement, prêt à brancher la data réelle.
 
 | Sous-livrable | Statut | Détail |
 | --- | --- | --- |
-| Package Python `oryvaneo` | **Fait** | Structure src/ |
-| FastAPI app + static | **Fait** | `oryvaneo.web` |
-| Modèle `PackageQuote` / transport / jours | **Fait** | Pydantic |
-| Calcul devis fixtures | **Fait** | Prix transport + activités |
-| Schedule départ / retour → nb jours | **Fait** | `depart_at` / `return_at` |
-| Codes postaux villes | **Fait** | Meta city / from |
+| Architecture **MVC** | **Fait** | `models/` · `views/` · `controllers/` |
+| Package Python `oryvaneo` | **Fait** | `oryvaneo.app` |
+| Modèle `PackageQuote` | **Fait** | `models/package.py` |
+| Contrôleurs pages + API | **Fait** | `controllers/pages.py`, `packages.py` |
+| Vues HTML / CSS / JS par page | **Fait** | 1 page = 1 CSS + 1 JS |
+| Calcul devis fixtures | **Fait** | Transport + activités |
+| Schedule + codes postaux | **Fait** | `depart_at` / `return_at` |
 | API `GET /api/v1/packages/quote` | **Fait** | JSON résumé |
-| Front branché sur l’API | **Fait** | `data.js` |
-| Tests Pytest (web + domain) | **Fait** | Socle vert |
-| Ruff / qualité | **Fait** | CI |
-| GitHub Actions CI | **Fait** | Pipeline |
-| OpenAPI / doc API riche | **Partiel** | FastAPI auto |
+| Front branché API | **Fait** | `js/models/api.js` |
+| Tests Pytest + Ruff + CI | **Fait** | Socle vert |
 | Auth / sessions | **À faire** | - |
 | Persistence DB | **À faire** | - |
 | Jobs d’ingestion | **À faire** | - |
 
-**Preuves code :** `src/oryvaneo/domain/package.py`, `src/oryvaneo/api/routes_packages.py`, `src/oryvaneo/web/`, `tests/`.
+**Preuves code :** `src/oryvaneo/models/`, `views/`, `controllers/`, `docs/architecture-mvc.md`, `tests/`.
 
-**Reste D :** brancher le socle sur data réelle + compte + carte.
+**Reste D :** data réelle + compte + carte + Compose.
 
 ---
 
