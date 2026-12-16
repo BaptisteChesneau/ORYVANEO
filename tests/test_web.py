@@ -27,13 +27,20 @@ def test_home_page() -> None:
     assert "Composer un devis" in response.text
     assert "Trois étapes pour un séjour cadré" in response.text
     assert "Aperçus réalistes" in response.text
+    assert "/static/css/index.css" in response.text
+    assert "/static/js/index.js" in response.text
+    assert "<script>" not in response.text.replace(
+        '<script src="/static/js/index.js"></script>', ""
+    )
 
 
 def test_legal_pages() -> None:
-    for path in ("/mentions-legales", "/rgpd", "/cookies"):
-        response = client.get(path)
+    for name in ("mentions-legales", "rgpd", "cookies"):
+        response = client.get(f"/{name}")
         assert response.status_code == 200
         assert "ORYVANEO" in response.text
+        assert f"/static/css/{name}.css" in response.text
+        assert f"/static/js/{name}.js" in response.text
 
 
 def test_results_page() -> None:
@@ -43,6 +50,9 @@ def test_results_page() -> None:
     )
     assert response.status_code == 200
     assert "Devis" in response.text or "devis" in response.text
+    assert "/static/css/results.css" in response.text
+    assert "/static/js/results.js" in response.text
+    assert "/static/js/shared/api.js" in response.text
 
 
 def test_detail_page() -> None:
@@ -53,6 +63,8 @@ def test_detail_page() -> None:
     assert response.status_code == 200
     assert "Récap du jour" in response.text
     assert "aucune réservation ni paiement" in response.text.lower()
+    assert "/static/css/detail.css" in response.text
+    assert "/static/js/detail.js" in response.text
 
 
 def test_quote_api_with_schedule() -> None:
@@ -77,14 +89,21 @@ def test_quote_api_with_schedule() -> None:
 
 
 def test_static_assets() -> None:
-    css = client.get("/static/css/styles.css")
-    assert css.status_code == 200
-    assert "--ocean" in css.text
-    assert "footer-grid" in css.text
+    brand = client.get("/static/css/brand.css")
+    assert brand.status_code == 200
+    assert "--ocean" in brand.text
 
-    js = client.get("/static/js/data.js")
-    assert js.status_code == 200
-    assert "fetchQuote" in js.text
+    shared = client.get("/static/css/shared.css")
+    assert shared.status_code == 200
+    assert "footer-grid" in shared.text or ".site-footer" in shared.text
+
+    fonts = client.get("/static/libs/fonts.css")
+    assert fonts.status_code == 200
+    assert "fonts.googleapis.com" in fonts.text
+
+    api = client.get("/static/js/shared/api.js")
+    assert api.status_code == 200
+    assert "fetchQuote" in api.text
 
     logo = client.get("/static/assets/logo.png")
     assert logo.status_code == 200

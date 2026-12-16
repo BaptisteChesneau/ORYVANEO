@@ -1,0 +1,12 @@
+/* Marque ORYVANEO - tokens */
+:root {
+  --ocean: #0e3a4f;
+  --lagon: #1fb8a8;
+  --soleil: #f0a202;
+  --ecume: #e8f1f4;
+  --nuit: #0b1c24;
+  --blanc: #ffffff;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
