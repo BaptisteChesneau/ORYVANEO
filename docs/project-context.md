@@ -4,45 +4,61 @@
 
 | Élément | Décision |
 | --- | --- |
-| Nom | **ORYVANEO** |
-| Secteur | Tourisme et technologie |
-| Positionnement | Agence de voyages low cost intelligente |
-| Mission | Rendre le voyage accessible à tous |
-| Innovation | Data Engineering et Machine Learning |
-| Valeurs | Accessibilité, transparence, économie, innovation |
-| Marché initial proposé | Europe |
+| Nom | **ORYVANEO** (voyage + neo) |
+| Sujet catalogue Liora | **Itinéraire de vacances** |
+| Secteur | Tourisme et Data Engineering |
+| Positionnement | Planificateur d’itinéraires intelligent + devis transparent (prix bas) |
+| Mission | Partir sans trop dépenser, avec un programme jour par jour réaliste |
+| Innovation | Clustering, plus court chemin, DATAtourisme, MLflow |
+| Valeurs | Accessibilité, transparence, économie, preuve data |
+| Marché initial | Europe |
 | Départs | France |
 | Séjours | 3 à 14 nuits (périmètre formation) |
 
+## Pivot Liora (décision actée)
+
+| | Ancien (budget-first) | Cible Liora |
+| --- | --- | --- |
+| Problème | Budget → transport + hébergement | POI + durée → **itinéraire optimisé** |
+| Données | Amadeus / tarifs | **DATAtourisme** (+ enrichissements autorisés) |
+| Stockage | PostgreSQL | PostgreSQL **+ Neo4j** |
+| ML | Scoring prix | **Clustering** + TSP / plus court chemin + **MLflow** |
+| Front | Home budget | Devis + jours (+ **carte** cible) |
+
+Brief : [`pivot-itineraire-liora.md`](pivot-itineraire-liora.md).
+
 ## Problématiques
 
-**Métier :** Comment permettre aux voyageurs disposant d’un budget limité de partir en vacances tout en réduisant au maximum leurs dépenses de transport et d’hébergement ?
+**Métier :** Comment proposer un séjour clair (jours cohérents, trajets réduits, devis lisible) aux voyageurs qui veulent partir sans trop dépenser ?
 
-**Data Engineering :** Comment collecter, centraliser, transformer et exploiter automatiquement des données tarifaires provenant de différentes plateformes afin de recommander les combinaisons de voyage les plus économiques ?
+**Data Engineering :** Comment collecter, stocker et exploiter des POI (DATAtourisme) pour calculer un itinéraire optimisé, le servir via API, et le rendre visible (front + métriques) ?
 
-## Principe directeur
+## Principe directeur (MVP)
 
-Le client indique son budget ; la plateforme trouve les meilleures combinaisons disponibles (transport + hébergement).
+Ville + durée + centres d’intérêt → journées clusterisées → ordre de visite optimisé → devis transport + activités (estimation) → preuve km évités.
+
+Prototype **sans réservation ni paiement réel**.
 
 ## Contraintes formation (fil rouge)
 
-1. Collecte (API, scraping, CSV, nettoyage)
-2. Stockage (relationnel / NoSQL, modélisation)
+1. Collecte (DATAtourisme, nettoyage)
+2. Stockage (PostgreSQL + Neo4j)
 3. Machine Learning + MLflow
 4. Déploiement (API + Docker)
-5. Automatisation et monitoring (CI tôt, monitoring prod)
+5. Automatisation et monitoring (CI tôt, monitoring ensuite)
 
 Rendus intermédiaires à chaque étape. Rapport final, GitHub propre, soutenance.
 
-Prototype sans réservation ni paiement réel.
+## Slogans
 
-## Slogan (**retenu**)
+| Type | Texte |
+| --- | --- |
+| Marque | **Voyagez plus loin, dépensez moins.** |
+| Produit | **Itinéraire clair, devis transparent.** |
 
-**Voyagez plus loin, dépensez moins.**
+Détail : [`brand-identity.md`](brand-identity.md) · Produit : [`produit.md`](produit.md).
 
-Détail : `docs/brand-identity.md`.
-
-## Charte graphique (**retenue** - cible budget)
+## Charte graphique
 
 | Couleur | Hex | Rôle |
 | --- | --- | --- |
@@ -53,31 +69,35 @@ Détail : `docs/brand-identity.md`.
 | Nuit | `#0B1C24` | Texte, footer |
 | Blanc | `#FFFFFF` | Surfaces |
 
-Typographies : **Sora** (titres), **Source Sans 3** (corps), **IBM Plex Mono** (prix / data).  
-Charte : `docs/brand-identity.md`.
+Typographies : **Sora** (titres), **Source Sans 3** (corps), **IBM Plex Mono** (prix / data).
 
-## Logo (**retenu**)
+## Logo
 
-**B - Trajectoire** : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`  
-(A et C archivés hors dépôt, store projet `media/brand/`.)
+**B - Trajectoire** : `docs/brand/oryvaneo-logo-b-trajectoire.png` (et variantes).
 
 ## Dépôt GitHub
 
 https://github.com/BaptisteChesneau/ORYVANEO (privé)
 
-## Cahier des charges
+## Documentation
 
-Brouillon actionnable : `docs/cahier-des-charges.md` (**à valider avec mentor**).
+Index : [`docs/README.md`](README.md).  
+CDC Partie 1 : [`cdc/`](cdc/).  
+Ancien CDC budget (archive) : [`cahier-des-charges.md`](cahier-des-charges.md).
 
-## Stack prioritaire (équipe 3–4)
+## Stack prioritaire (équipe 3-4)
 
-Python, Requests, Beautiful Soup, Pandas, NumPy, PySpark, Airflow, PostgreSQL, SQLAlchemy, Alembic, Scikit-learn, MLflow, OR-Tools, FastAPI, Flask, Power BI / Dash, GitHub Actions, Docker, Prometheus, Grafana, Pytest, Ruff, Bandit.
+Python · Pandas · Requests · PostgreSQL · Neo4j · Scikit-learn · MLflow · OR-Tools · FastAPI · Docker · GitHub Actions · Pytest · Ruff · (Airflow, Prometheus, Grafana selon besoins).
 
-## Décisions en attente (validation utilisateur / mentor)
+## Décisions
 
-- [x] Slogan Voyagez plus loin, dépensez moins.
-- [x] Palette + typographies (cible budget)
-- [x] Concept logo B - Trajectoire
-- [ ] Accès API tarifaires (Amadeus, etc.)
-- [ ] Composition de l’équipe et vœux catalogue formation
-- [ ] Cahier des charges validé avec mentor
+- [x] Sujet Liora Itinéraire de vacances
+- [x] Marque ORYVANEO repositionnée
+- [x] Slogan marque + produit
+- [x] Palette + typographies
+- [x] Logo B Trajectoire
+- [x] Architecture MVC front démo
+- [ ] Validation CDC mentor
+- [ ] Composition équipe (fiches intro / groupe)
+- [ ] Zone pilote figée (ex. Lyon)
+- [ ] Accès / dump DATAtourisme opérationnel

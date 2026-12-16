@@ -35,7 +35,7 @@ Direction : **océan + soleil** - confiance + évasion + énergie prix. Pas de p
 
 | Rôle | Police | Fallback | Notes |
 | --- | --- | --- | --- |
-| Display / titres | **Sora** | `system-ui` | Expressive, géométrique ; hero et H1–H2 |
+| Display / titres | **Sora** | `system-ui` | Expressive, géométrique ; hero et H1-H2 |
 | Corps / UI | **Source Sans 3** | `system-ui` | Lisibilité ; formulaires, tableaux, labels |
 | Accents chiffres / budget | **IBM Plex Mono** | `ui-monospace` | Prix, scores, métriques data |
 
@@ -43,10 +43,10 @@ Direction : **océan + soleil** - confiance + évasion + énergie prix. Pas de p
 
 ### Échelle indicative
 
-- Hero marque : 48–72 px (Sora Bold)
-- H1 : 36–48 px · H2 : 28–32 px · H3 : 20–24 px
-- Corps : 16–18 px / line-height 1.5–1.6
-- Prix : 20–28 px (IBM Plex Mono Medium)
+- Hero marque : 48-72 px (Sora Bold)
+- H1 : 36-48 px · H2 : 28-32 px · H3 : 20-24 px
+- Corps : 16-18 px / line-height 1.5-1.6
+- Prix : 20-28 px (IBM Plex Mono Medium)
 
 ## Slogan (propositions)
 
@@ -62,23 +62,25 @@ Direction : **océan + soleil** - confiance + évasion + énergie prix. Pas de p
 
 **« Voyagez plus loin, dépensez moins. »**
 
-Les options 2–3 restent en réserve pour sous-titres ou campagnes.
+Les options 2-3 restent en réserve pour sous-titres ou campagnes.
 
 ## Logo
 
 **Retenu : B - Trajectoire** (validé Baptiste).
 
-Fichier principal : `docs/brand/oryvaneo-logo-b-trajectoire.jpg`
+Fichier principal (transparent) : `/cursor/stores/self/media/brand/oryvaneo-logo-b-trajectoire.png`  
+Variante header sombre : `oryvaneo-logo-b-trajectoire-on-dark.png`  
+Archive JPG (fond clair) : `oryvaneo-logo-b-trajectoire.jpg`
 
 | Concept | Statut | Fichier |
 | --- | --- | --- |
-| A - Boussole | Archivé (hors dépôt) | store `media/brand/` |
-| B - Trajectoire | **Officiel** | `docs/brand/oryvaneo-logo-b-trajectoire.jpg` |
-| C - Vague + signal | Archivé (hors dépôt) | store `media/brand/` |
+| A - Boussole | Archivé | `oryvaneo-logo-a-boussole.jpg` |
+| B - Trajectoire | **Officiel** | `oryvaneo-logo-b-trajectoire.jpg` |
+| C - Vague + signal | Archivé | `oryvaneo-logo-c-vague-signal.jpg` |
 
 ### Contraintes logo
 
-- Wordmark **ORYVANEO** lisible en petit (header ~32 px hauteur).
+- Wordmark **ORYVANEO** lisible (header **~52-60 px** hauteur) ; **fond transparent**, pas de pavé blanc.
 - Versions : couleur (Océan + Lagon + Soleil), monochrome Nuit, inversé Blanc.
 - Pas d’emoji, pas de globe clipart générique saturé.
 

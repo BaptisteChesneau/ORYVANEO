@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Document** | Annonce de constitution d’équipe (3–4 Data Engineers) |
+| **Document** | Annonce de constitution d’équipe (3-4 Data Engineers) |
 | **Formation** | Liora · cursus Data Engineer |
 | **Sujet catalogue** | Itinéraire de vacances (difficulté élevée) |
 | **Porteur** | Baptiste Chesneau |
@@ -112,10 +112,10 @@ Le **prix** compte autant que le **programme** : étudiants, familles, jeunes ac
 
 | Segment | Âge indicatif | Situation typique | Attentes produit | Critères de succès |
 | --- | --- | --- | --- | --- |
-| **Étudiants / jeunes actifs** | ~18–28 ans | Budget serré, city-breaks 3–5 jours, préparation via réseaux | Beaucoup de lieux pour peu d’argent, devis clair | Total séjour compréhensible ; programme réaliste |
-| **Jeunes couples / groupes d’amis** | ~25–40 ans | Séjours courts, comparent plusieurs destinations | Composer vite, partager / retrouver le plan | Espace client utile ; jours bien cadencés |
-| **Familles** | parents ~30–50 ans (+ enfants) | Contrainte budget + rythme de journée | Éviter les zigzags et les journées trop denses / trop chères | Moins de trajets ; activités adaptées ; coût anticipé |
-| **Voyageurs malins** | 18–55+ | Cherchent le rapport qualité/prix, pas le luxe | Transparence des coûts et de l’optimisation | Preuves (km, sources) ; prix du service bas |
+| **Étudiants / jeunes actifs** | ~18-28 ans | Budget serré, city-breaks 3-5 jours, préparation via réseaux | Beaucoup de lieux pour peu d’argent, devis clair | Total séjour compréhensible ; programme réaliste |
+| **Jeunes couples / groupes d’amis** | ~25-40 ans | Séjours courts, comparent plusieurs destinations | Composer vite, partager / retrouver le plan | Espace client utile ; jours bien cadencés |
+| **Familles** | parents ~30-50 ans (+ enfants) | Contrainte budget + rythme de journée | Éviter les zigzags et les journées trop denses / trop chères | Moins de trajets ; activités adaptées ; coût anticipé |
+| **Voyageurs malins** | 18-55+ | Cherchent le rapport qualité/prix, pas le luxe | Transparence des coûts et de l’optimisation | Preuves (km, sources) ; prix du service bas |
 
 ### 3.3 Douleurs communes
 
@@ -135,7 +135,7 @@ Le **prix** compte autant que le **programme** : étudiants, familles, jeunes ac
 
 ### 3.5 Persona illustration
 
-**Léa, ~24 ans** - étudiante / jeune active, part 3–5 jours quand le budget le permet.  
+**Léa, ~24 ans** - étudiante / jeune active, part 3-5 jours quand le budget le permet.  
 Outils actuels : Maps, Instagram, articles « top 10 », parfois une OTA.  
 Elle veut un plan simple, un prix clair, et pouvoir retrouver son séjour dans un espace client.
 
@@ -216,7 +216,7 @@ Tech    D  █████████░░░░░░░░░░░  ~45%
 | Espace client / auth | À faire | - |
 | Docker Compose complet | À faire | - |
 | Monitoring Prometheus/Grafana | À faire | - |
-| Rapport 20–30 p. + soutenance | À faire | - |
+| Rapport 20-30 p. + soutenance | À faire | - |
 
 ---
 
@@ -235,12 +235,12 @@ Tech    D  █████████░░░░░░░░░░░  ~45%
 | SWOT | **Fait** | Forces / faiblesses / opportunités / menaces |
 | MVP priorisé | **Fait** | Clustering + plus court chemin = P0 |
 | Challenger du MVP | **Fait** | Risques et alternatives documentés |
-| Roadmap / epics | **Fait** | Jalons J1–J7 |
+| Roadmap / epics | **Fait** | Jalons J1-J7 |
 | Modèle agence coûts | **Fait** | Transport + activités + jours optimisés |
 | USP prix bas + services | **Fait** | Ancré fiche + CDC |
 | Fiche annonce équipe | **Fait** | MD + PDF figé |
 | Validation mentor | **À faire** | Relire / valider Partie 1 |
-| Entretiens terrain (5–8) | **À faire** | Guide prêt ; passations à mener |
+| Entretiens terrain (5-8) | **À faire** | Guide prêt ; passations à mener |
 
 **Reste A :** validation mentor, entretiens utilisateurs pour remplacer les hypothèses.
 
@@ -348,7 +348,7 @@ C’est le **principal espace de contribution** des nouveaux membres.
 
 | Chantier | Avancement | Livrable attendu | Profil naturel |
 | --- | --- | --- | --- |
-| E1 Ingestion DATAtourisme | **0–5 %** | Scripts + dataset pilote documenté | Data / ETL |
+| E1 Ingestion DATAtourisme | **0-5 %** | Scripts + dataset pilote documenté | Data / ETL |
 | E2 PostgreSQL (modèle + migrations) | **0 %** | Schéma UML / Alembic | Data / ETL |
 | E3 Neo4j (POI + distances) | **0 %** | Graphe + requêtes | Graphe & ML |
 | E4 Clustering multi-jours | **0 %** | Algo + métriques cohérence | Graphe & ML |
@@ -361,7 +361,7 @@ C’est le **principal espace de contribution** des nouveaux membres.
 | E11 Airflow / cron | **0 %** | Rafraîchissement POI | API & plateforme |
 | E12 Prometheus / Grafana | **0 %** | Dashboards fraîcheur / latence | API & plateforme |
 
-**Dépendances utiles :** E1 → E2/E3 → E4/E5 → E7/E8 ; E9 peut avancer en parallèle dès le modèle « séjour sauvegardé » défini ; E10–E12 après les services stables.
+**Dépendances utiles :** E1 → E2/E3 → E4/E5 → E7/E8 ; E9 peut avancer en parallèle dès le modèle « séjour sauvegardé » défini ; E10-E12 après les services stables.
 
 ---
 
@@ -372,7 +372,7 @@ C’est le **principal espace de contribution** des nouveaux membres.
 | CDC Partie 1 (docs) | **Fait** (brouillon) | À valider mentor |
 | Fiche annonce + PDF | **Fait** | Diffusion groupes |
 | PR front démo | **Ouverte** | Ne pas merger sans demande explicite |
-| Rapport final 20–30 pages | **À faire** | Après implémentation |
+| Rapport final 20-30 pages | **À faire** | Après implémentation |
 | Slides soutenance | **À faire** | - |
 | Journal de décisions / risques | **Partiel** | Pivot + CDC |
 | Composition équipe définitive | **À faire** | Objectif de cette annonce |
@@ -413,7 +413,7 @@ C’est le **principal espace de contribution** des nouveaux membres.
 2. **Répartir** les briques : ETL · graphe/ML · API/Docker · front/carte/espace client · docs.  
 3. **Livrer un MVP technique** : data réelle → clustering → API → carte → parcours client.  
 4. **Industrialiser** : Compose one-shot, jobs, monitoring, CI verte.  
-5. **Soutenir** : rapport 20–30 pages + démo jury (composer → devis → retrouver en espace client).
+5. **Soutenir** : rapport 20-30 pages + démo jury (composer → devis → retrouver en espace client).
 
 ### 7.2 Jalons indicatifs
 

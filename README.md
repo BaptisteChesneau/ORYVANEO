@@ -1,38 +1,50 @@
 # ORYVANEO
 
-**Voyagez plus loin, dépensez moins.**
+**Voyagez plus loin, dépensez moins.**  
+Produit : **Itinéraire clair, devis transparent.**
 
-Agence de voyages low cost intelligente. Le client indique son budget ; la plateforme recommande les meilleures combinaisons transport + hébergement (périmètre formation : Europe, départs France, 3–14 nuits). Prototype **sans réservation ni paiement réel**, **sans compte utilisateur**.
+Planificateur d’itinéraires de vacances intelligent (sujet Liora).  
+Le voyageur choisit une ville, une durée et ses envies ; ORYVANEO propose un parcours **jour par jour**, un ordre de visite qui réduit les trajets, et un **devis** transport + activités. Prototype **sans réservation ni paiement réel**.
+
+## Documentation complète
+
+→ **[`docs/README.md`](docs/README.md)** (index : CDC, architecture, API, produit, marque, démarrage).
+
+| Entrée rapide | Lien |
+| --- | --- |
+| Guide de démarrage | [`docs/guide-demarrage.md`](docs/guide-demarrage.md) |
+| CDC Liora (Partie 1) | [`docs/cdc/`](docs/cdc/) |
+| Architecture MVC | [`docs/architecture-mvc.md`](docs/architecture-mvc.md) |
+| API | [`docs/api.md`](docs/api.md) |
+| Avancement | [`docs/avancement.md`](docs/avancement.md) |
+| Charte | [`docs/brand-identity.md`](docs/brand-identity.md) |
 
 ## Concept
 
-- **Métier** : rendre le voyage accessible en réduisant transport et hébergement.
-- **Data Engineering** : collecter, centraliser, transformer et exploiter des données tarifaires multi-sources pour scorer les offres sous contrainte de budget.
+- **Métier** : itinéraire réaliste + devis lisible, prix du service volontairement bas.
+- **Data Engineering** : DATAtourisme → Postgres / Neo4j → clustering + plus court chemin → API / front → MLflow & ops.
 - **Fil rouge formation** : collecte → stockage → ML + MLflow → API / Docker → automatisation & monitoring.
-
-Charte et identité visuelle : [`docs/brand/`](docs/brand/). Cahier des charges (brouillon) : [`docs/cahier-des-charges.md`](docs/cahier-des-charges.md).
 
 ## Structure du dépôt
 
 ```
 src/oryvaneo/
-  ingestion/   # connecteurs API / CSV
-  etl/         # nettoyage, transformations
-  ml/          # features, scoring, OR-Tools
-  api/         # FastAPI (recommandations)
-  web/         # front démo FastAPI + static (Home / Résultats / Détail)
-data/samples/  # fixtures légères (données réelles gitignored)
-notebooks/     # explorations
-docs/          # CDC, charte, brand
-infra/         # Docker Compose, configs
-tests/         # pytest
-.github/workflows/  # CI
+  models/        # métier (PackageQuote, …)
+  views/         # pages HTML, partials, static
+  controllers/   # routes pages + API
+  app.py         # assemblage MVC
+  etl/ ingestion/ ml/   # stubs chantiers équipe
+  domain/ api/ web/     # shims compatibilité
+data/samples/
+docs/            # documentation intégrale
+tests/
+.github/workflows/
 ```
 
 ## Stack (prioritaire)
 
-Python · Pandas · NumPy · PostgreSQL · SQLAlchemy · Alembic · Scikit-learn · MLflow · OR-Tools · FastAPI · Docker · GitHub Actions · Pytest · Ruff  
-(Airflow, Prometheus/Grafana, PySpark selon besoins d’équipe.)
+Python · Pandas · NumPy · PostgreSQL · Neo4j · Scikit-learn · MLflow · OR-Tools · FastAPI · Docker · GitHub Actions · Pytest · Ruff  
+(Airflow, Prometheus/Grafana selon besoins d’équipe.)
 
 ## Installation
 
@@ -42,31 +54,20 @@ Prérequis : Python 3.11+.
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-```
-
-Vérification rapide :
-
-```bash
 ruff check .
 pytest -q
 ```
 
 ## Front démo (local)
 
-Pages **Home → Itinéraire (jours) → Détail jour**, sujet Liora *Itinéraire de vacances*, données fictives (pas d’auth, pas de paiement).
-
-Architecture **MVC** : `models/` · `views/` · `controllers/` (voir `docs/architecture-mvc.md`).
+Architecture **MVC** : `models/` · `views/` · `controllers/`.
 
 ```bash
-# après pip install -e ".[dev]"
 uvicorn oryvaneo.app:app --reload --host 127.0.0.1 --port 8000
-# ou :
-python -m oryvaneo.app
-# ou :
-oryvaneo-web
+# ou : python -m oryvaneo.app  |  oryvaneo-web
 ```
 
-Ouvrir http://127.0.0.1:8000/
+→ http://127.0.0.1:8000/
 
 | Route | Page |
 | --- | --- |
@@ -75,18 +76,20 @@ Ouvrir http://127.0.0.1:8000/
 | `/exemples` | Exemples de séjours |
 | `/results?...` | Devis / itinéraire |
 | `/detail?...` | Détail d’une journée |
-| `/partials/...` | Fragments header/footer |
-| `/static/…` | CSS, JS, logo, hero |
+| `/api/v1/packages/quote` | Devis JSON (fixtures) |
 | `/health` | Smoke JSON |
 
-Charte : Océan / Lagon / Soleil · typos Sora / Source Sans 3 / IBM Plex Mono · logo B Trajectoire.
+Charte : Océan / Lagon / Soleil · Sora / Source Sans 3 / IBM Plex Mono · logo B Trajectoire.
 
 ## Contribution
 
-1. Travailler sur une branche depuis `main`.
-2. Respecter Ruff + tests avant ouverture de PR.
-3. Ne jamais committer de secrets (clés API, `.env`) - utiliser `.env.example` uniquement.
-4. Pas de scraping de sites tarifaires sans validation mentor + respect CGU.
+Voir [`docs/contribution.md`](docs/contribution.md).
+
+1. Branche depuis `main`.
+2. Ruff + tests verts.
+3. Pas de secrets dans Git.
+4. Pas de scraping tarifaire non autorisé.
+5. **Ne pas merger sans Baptiste** (règle actuelle).
 
 ## Licence / statut
 

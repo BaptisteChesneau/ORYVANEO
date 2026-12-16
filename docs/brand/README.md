@@ -1,6 +1,7 @@
 # ORYVANEO - Brand
 
-Slogan historique : **Voyagez plus loin, dépensez moins.** (à recalibrer pour l’itinéraire Liora)
+Slogan marque : **Voyagez plus loin, dépensez moins.**  
+Slogan produit : **Itinéraire clair, devis transparent.**
 
 ## Logo
 
@@ -12,7 +13,7 @@ Slogan historique : **Voyagez plus loin, dépensez moins.** (à recalibrer pour 
 | [`oryvaneo-logo-b-trajectoire-on-dark.png`](oryvaneo-logo-b-trajectoire-on-dark.png) | Fond transparent, wordmark blanc - headers / hero sombre |
 | `oryvaneo-logo-b-trajectoire.jpg` | Archive source (fond clair, non transparent) |
 
-Affichage header recommandé : **~52–60 px** de hauteur, **sans** pavé blanc derrière.
+Affichage header recommandé : **~52-60 px** de hauteur, **sans** pavé blanc derrière.
 
 ## Palette
 
